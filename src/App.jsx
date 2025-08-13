@@ -1,4 +1,7 @@
 import styled from "styled-components";
+import GlobalStyles from "./styles/GlobalStyles.js";
+import Button from "./ui/Button.jsx";
+import Input from "./ui/Input.jsx";
 
 /*
  📌 this css that we just wrote , is of course only scoped to this exact Component, which eliminates all the problems of global css that we talked about earlier such as name collisions between class named of for example, another developer changing the class without some other developer knowing about that, which would create all sort of problems
@@ -22,22 +25,7 @@ const Title = styled.h1`
     background-color: yellow;
 `;
 
-const Button = styled.button`
-    font-size: 1.4rem;
-    padding: 1.2rem 1.6rem;
-    font-weight: 500;
-    border-radius: 7px;
-    border: none;
-    background-color: purple;
-    color: white;
-    margin: 20px;
-    cursor: pointer;
-`;
-const Input = styled.input`
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    padding: 0.8rem 1.2rem;
-`;
+
 
 // 📌 : Different Convention is a bit Different
 const StyledApp = styled.div`
@@ -47,20 +35,27 @@ const StyledApp = styled.div`
 
 function App() {
   return (
-    <StyledApp>
-      <Title>The Wild Oasis</Title>
-      <Button onClick={() => {
-        alert("Check in!");
-      }}>
-        Check in!
-      </Button>
-      <Button onClick={() => {
-        alert("Check out!");
-      }}>
-        Check out!
-      </Button>
-      <Input type="number" placeholder="Number of Guests"/>
-    </StyledApp>
+    <>
+      {/*📌 : The GlobalStyles Component that we just exported needs to be added to the Component
+       tree, but it cannot accept any children so basically we want this to be a sibling of this
+       StyledApp
+       */}
+      <GlobalStyles/>
+      <StyledApp>
+        <Title>The Wild Oasis</Title>
+        <Button onClick={() => {
+          alert("Check in!");
+        }}>
+          Check in!
+        </Button>
+        <Button onClick={() => {
+          alert("Check out!");
+        }}>
+          Check out!
+        </Button>
+        <Input type="number" placeholder="Number of Guests"/>
+      </StyledApp>
+    </>
   );
 }
 
