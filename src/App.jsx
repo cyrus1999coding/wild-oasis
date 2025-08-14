@@ -38,7 +38,9 @@ function App() {
        */}
       <GlobalStyles/>
       <StyledApp>
-        <Heading>The Wild Oasis</Heading>
+        <Heading type="h1">The Wild Oasis</Heading>
+
+        <Heading type="h2">Check in and out</Heading>
         <Button onClick={() => {
           alert("Check in!");
         }}>
@@ -49,6 +51,8 @@ function App() {
         }}>
           Check out!
         </Button>
+        <Heading type="h3">Form</Heading>
+        <Input type="number" placeholder="Number of Guests"/>
         <Input type="number" placeholder="Number of Guests"/>
       </StyledApp>
     </>
