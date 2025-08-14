@@ -22,11 +22,10 @@ many times before, But here again, we don't need to do that
 */
 
 
-
 // 📌 : Different Convention is a bit Different
 const StyledApp = styled.div`
-    background-color: orangered;
-    padding: 20px;
+  background-color: orangered;
+  padding: 20px;
 `
 
 function App() {
@@ -38,9 +37,9 @@ function App() {
        */}
       <GlobalStyles/>
       <StyledApp>
-        <Heading type="h1">The Wild Oasis</Heading>
+        <Heading as="h1">The Wild Oasis</Heading>
 
-        <Heading type="h2">Check in and out</Heading>
+        <Heading as="h2">Check in and out</Heading>
         <Button onClick={() => {
           alert("Check in!");
         }}>
@@ -51,7 +50,7 @@ function App() {
         }}>
           Check out!
         </Button>
-        <Heading type="h3">Form</Heading>
+        <Heading as="h3">Form</Heading>
         <Input type="number" placeholder="Number of Guests"/>
         <Input type="number" placeholder="Number of Guests"/>
       </StyledApp>
