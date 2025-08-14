@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import {NavLink} from "react-router-dom";
 
 const NavList = styled.ul`
   display: flex;
@@ -45,19 +46,15 @@ const Link = styled.a`
   }
 `;
 
-// 📌 if we use Links like this, it will cause the entire page actually
-// Re-loaded which we do not want in a SPAs Application
-// therefore just like before, we need to actually use the Link or
-// NavLink component that that is built into React Router
 function MainNav(){
   return (
     <nav>
       <NavList>
         <li>
-          <Link href="/dashboard">Home</Link>
+          <NavLink to="/dashboard">Home</NavLink>
         </li>
         <li>
-          <Link href="/bookings">Bookings</Link>
+          <NavLink to="/bookings">Bookings</NavLink>
         </li>
       </NavList>
     </nav>
