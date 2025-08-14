@@ -1,5 +1,12 @@
 import styled from "styled-components";
 import {NavLink} from "react-router-dom";
+import {
+  HiOutlineHome,
+  HiOutlineCalendarDays,
+  HiOutlineHomeModern,
+  HiOutlineUsers,
+  HiOutlineCog6Tooth
+} from "react-icons/hi2";
 
 const NavList = styled.ul`
   display: flex;
@@ -49,18 +56,44 @@ const StyledNavLink = styled(NavLink)`
   }
 `;
 
-function MainNav(){
+function MainNav() {
   return (
     <nav>
       <NavList>
         <li>
-          <StyledNavLink to="/dashboard">Home</StyledNavLink>
+          <StyledNavLink to="/dashboard">
+            <HiOutlineHome/>
+            <span>Home</span>
+          </StyledNavLink>
         </li>
         <li>
-          <StyledNavLink to="/bookings">Bookings</StyledNavLink>
+          <StyledNavLink to="/bookings">
+            <HiOutlineCalendarDays/>
+            <span>Bookings</span>
+          </StyledNavLink>
         </li>
+        <li>
+          <StyledNavLink to="/cabins">
+            <HiOutlineHomeModern/>
+            <span>Cabins</span>
+          </StyledNavLink>
+        </li>
+        <li>
+          <StyledNavLink to="/users">
+            <HiOutlineUsers/>
+            <span>Users</span>
+          </StyledNavLink>
+        </li>
+        <li>
+          <StyledNavLink to="/settings">
+            <HiOutlineCog6Tooth/>
+            <span>Settings</span>
+          </StyledNavLink>
+        </li>
+        {/* 📌 now remember how we actually have a few more pages and a few more routes, but this we don't want in the main navigation for example the Account Page and so that will later be in the Header */}
       </NavList>
     </nav>
   )
 }
+
 export default MainNav;
