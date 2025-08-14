@@ -1,4 +1,4 @@
-import styled, { css } from "styled-components";
+import styled, {css} from "styled-components";
 
 const sizes = {
   small: css`
@@ -48,19 +48,17 @@ const variations = {
   `,
 };
 
- const Button = styled.button`
-   font-size: 1.4rem;
-   padding: 1.2rem 1.6rem;
-   font-weight: 500;
-   border-radius: var(--border-radius-sm);
-   border: none;
-   background-color: var(--color-brand-600);
-   color: white;
-   cursor: pointer;
-   box-shadow: var(--shadow-sm);
+const Button = styled.button`
+  border-radius: var(--border-radius-sm);
+  border: none;
+  box-shadow: var(--shadow-sm);
 
-   &:hover {
-     background-color: var(--color-brand-700);
-   }
- `;
+  ${props => sizes[props.size]}
+  ${props => variations[props.variation]}
+`;
+
+Button.defaultProps = {
+  variation: "primary",
+  size: "medium",
+}
 export default Button;

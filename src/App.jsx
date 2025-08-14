@@ -3,6 +3,7 @@ import GlobalStyles from "./styles/GlobalStyles.js";
 import Button from "./ui/Button.jsx";
 import Input from "./ui/Input.jsx";
 import Heading from "./ui/Heading.jsx";
+import Row from "./ui/Row.jsx";
 
 /*
  📌 this css that we just wrote , is of course only scoped to this exact Component, which eliminates all the problems of global css that we talked about earlier such as name collisions between class named of for example, another developer changing the class without some other developer knowing about that, which would create all sort of problems
@@ -24,7 +25,7 @@ many times before, But here again, we don't need to do that
 
 // 📌 : Different Convention is a bit Different
 const StyledApp = styled.div`
-  background-color: orangered;
+  //background-color: orangered;
   padding: 20px;
 `
 
@@ -37,22 +38,53 @@ function App() {
        */}
       <GlobalStyles/>
       <StyledApp>
-        <Heading as="h1">The Wild Oasis</Heading>
+        <Row>
+          <Row
+            type="horizontal">
+            <Heading
+              as="h1">
+              The Wild Oasis
+            </Heading>
 
-        <Heading as="h2">Check in and out</Heading>
-        <Button onClick={() => {
-          alert("Check in!");
-        }}>
-          Check in!
-        </Button>
-        <Button onClick={() => {
-          alert("Check out!");
-        }}>
-          Check out!
-        </Button>
-        <Heading as="h3">Form</Heading>
-        <Input type="number" placeholder="Number of Guests"/>
-        <Input type="number" placeholder="Number of Guests"/>
+            <div>
+              <Heading
+                as="h2">
+                Check in and out
+              </Heading>
+              <Button
+                onClick={() => {
+                  alert("Check in!");
+                }}>
+                Check in!
+              </Button>
+              <Button
+                variation ="secondary"
+                size="small"
+                onClick={() => {
+                  alert("Check out!");
+                }}>
+                Check out!
+              </Button>
+            </div>
+          </Row>
+
+          <Row>
+            <Heading
+              as="h3">
+              Form
+            </Heading>
+            <form>
+              <Input
+                type="number"
+                placeholder="Number of Guests"
+              />
+              <Input
+                type="number"
+                placeholder="Number of Guests"
+              />
+            </form>
+          </Row>
+        </Row>
       </StyledApp>
     </>
   );
