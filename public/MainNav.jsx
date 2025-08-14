@@ -7,7 +7,9 @@ const NavList = styled.ul`
   gap: 0.8rem;
 `;
 
-const Link = styled.a`
+// 📌 instead of doing styles . HTML Element, we can pass in
+// basically some other Component
+const StyledNavLink = styled(NavLink)`
   &:link,
   &:visited {
     display: flex;
@@ -22,6 +24,7 @@ const Link = styled.a`
   }
 
   /* This works because react-router places the active class on the active NavLink */
+
   &:hover,
   &:active,
   &.active:link,
@@ -51,10 +54,10 @@ function MainNav(){
     <nav>
       <NavList>
         <li>
-          <NavLink to="/dashboard">Home</NavLink>
+          <StyledNavLink to="/dashboard">Home</StyledNavLink>
         </li>
         <li>
-          <NavLink to="/bookings">Bookings</NavLink>
+          <StyledNavLink to="/bookings">Bookings</StyledNavLink>
         </li>
       </NavList>
     </nav>
