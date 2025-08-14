@@ -7,11 +7,12 @@ const StyledSidebar = styled.aside`
   grid-row: 1/-1;
 `
 
-function Sidear() {
+function Sidebar() {
   return (
     <StyledSidebar>
       Sidebar
     </StyledSidebar>
   )
 }
-export default Sidear;
+
+export default Sidebar;
