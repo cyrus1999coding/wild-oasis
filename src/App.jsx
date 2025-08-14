@@ -2,6 +2,7 @@ import styled from "styled-components";
 import GlobalStyles from "./styles/GlobalStyles.js";
 import Button from "./ui/Button.jsx";
 import Input from "./ui/Input.jsx";
+import Heading from "./ui/Heading.jsx";
 
 /*
  📌 this css that we just wrote , is of course only scoped to this exact Component, which eliminates all the problems of global css that we talked about earlier such as name collisions between class named of for example, another developer changing the class without some other developer knowing about that, which would create all sort of problems
@@ -19,11 +20,6 @@ can receive
 accept the onClick prop in there and then pass it to the regular HTML Element, so we did that
 many times before, But here again, we don't need to do that
 */
-const Title = styled.h1`
-    font-size: 30px;
-    font-weight: 600;
-    background-color: yellow;
-`;
 
 
 
@@ -42,7 +38,7 @@ function App() {
        */}
       <GlobalStyles/>
       <StyledApp>
-        <Title>The Wild Oasis</Title>
+        <Heading>The Wild Oasis</Heading>
         <Button onClick={() => {
           alert("Check in!");
         }}>
