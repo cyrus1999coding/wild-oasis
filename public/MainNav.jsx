@@ -44,3 +44,23 @@ const Link = styled.a`
     color: var(--color-brand-600);
   }
 `;
+
+// 📌 if we use Links like this, it will cause the entire page actually
+// Re-loaded which we do not want in a SPAs Application
+// therefore just like before, we need to actually use the Link or
+// NavLink component that that is built into React Router
+function MainNav(){
+  return (
+    <nav>
+      <NavList>
+        <li>
+          <Link href="/dashboard">Home</Link>
+        </li>
+        <li>
+          <Link href="/bookings">Bookings</Link>
+        </li>
+      </NavList>
+    </nav>
+  )
+}
+export default MainNav;
