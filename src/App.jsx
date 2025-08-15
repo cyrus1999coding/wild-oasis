@@ -1,4 +1,6 @@
 import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+
 import Dashboard from "./pages/Dashboard.jsx";
 import Bookings from "./pages/Bookings.jsx";
 import Cabins from "./pages/Cabins.jsx";
@@ -10,15 +12,37 @@ import PageNotFound from "./pages/PageNotFound.jsx";
 import GlobalStyles from "./styles/GlobalStyles.js";
 import AppLayout from "./ui/AppLayout.jsx";
 
+
+// 📌 The idea behind integrating React Query into our Application is very similar to what we
+// did earlier the Context API or with Redux so )
+// 1. we create a place where the data basically lives
+// 2. we Provide that to the Application and in a case of React Query, we set up the cache and
+// the Query Client using new Query Client 👇
+
+// 📌 in  QueryClient(),we can pass a couple of options
+// 📌 with this we created our Query client which basically sets up the cache behind the scenes
+// and so now it's time to Provide this to the Application and we want to Provide our Query Data
+// to the Entire Application tree
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // 📌 : Stale time is basically the amount of time that data in the cache will stay fresh
+      // so that it stay valid until it is Re-Fetched again
+      staleTime: 60 * 1000,
+    }
+  }
+})
+
+
 // 📌 In this application, we will set up routes in a declarative way.
 // We’re not using React Router’s data loading features here, so this
 // is like the approach in the Word Wise application.
 
 function App() {
   return (
-    <>
-      <GlobalStyles/>
+    <QueryClientProvider client={queryClient}>
 
+      <GlobalStyles/>
       <BrowserRouter>
         <Routes>
           {/*📌 Remember that the way we set up a Layout Route is by
@@ -52,7 +76,7 @@ function App() {
           <Route path="*" element={<PageNotFound/>}/>
         </Routes>
       </BrowserRouter>
-    </>
+    </QueryClientProvider>
   );
 }
 
