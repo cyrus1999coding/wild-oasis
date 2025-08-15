@@ -1,5 +1,6 @@
 import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import {ReactQueryDevtools} from "@tanstack/react-query-devtools";
 
 import Dashboard from "./pages/Dashboard.jsx";
 import Bookings from "./pages/Bookings.jsx";
@@ -40,8 +41,11 @@ const queryClient = new QueryClient({
 
 function App() {
   return (
+    // 📌 : just like we did with Redux and context API before
+    // 💡 so the similar Idea of having the data in one place and then Providing it to the whole
+    // Component tree
     <QueryClientProvider client={queryClient}>
-
+      <ReactQueryDevtools initialIsOpen={false} />
       <GlobalStyles/>
       <BrowserRouter>
         <Routes>
