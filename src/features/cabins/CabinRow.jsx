@@ -1,5 +1,7 @@
 import styled from "styled-components";
 import {formatCurrency} from "../../utils/helpers.js";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
+import {deleteCabin} from "../../services/apiCabins.js";
 
 const TableRow = styled.div`
   display: grid;
@@ -41,8 +43,32 @@ const Discount = styled.div`
 `;
 
 function CabinRow({cabin}) {
-  const {name, maxCapacity, regularPrice, discount, image} = cabin
+  const {id: cabinId, name, maxCapacity, regularPrice, discount, image} = cabin;
 
+  const queryClient = useQueryClient();
+
+  // 📌 the way that we do mutations is not by doing useQuery
+  // but useMutation 👇
+  // in there again, we need to pass in an object
+  // 1.The first element should be the mutation function
+  const {isLoading: isDeleting, mutate} = useMutation({
+    // mutationFn: (id) => deleteCabin(id),
+    mutationFn: deleteCabin,
+
+    // 📌 we can make it special or at least a bit more helpful by also invalidating the cache as soon as the mutation is done
+    onSuccess: () => {
+      alert("Cabin's successfully deleted");
+      // 📌 thia invalidate queries function actually needs to be called on
+      // the query client, so how do we get Access to the query Client instance on
+      // App,jsx ?
+      // 💡 for that we have a special hook " useQueryClient " and so now in here we
+      // can say 👇
+      queryClient.invalidateQueries({queryKey: ["cabins"]}); // match CabinTable
+    },
+
+    // 📌 beside the onSuccess Handler, we also have onError Handler 👇
+    onError: (error) => alert(error.message),
+  })
   return (
     <TableRow role="row">
       <Img src={image}/>
@@ -50,7 +76,11 @@ function CabinRow({cabin}) {
       <div>Fits up to {maxCapacity} guests</div>
       <Price>{formatCurrency(regularPrice)}</Price>
       <Discount>{formatCurrency(discount)}</Discount>
-      <button>Delete</button>
+      <button
+        onClick={() => mutate(cabinId)}
+        disabled={isDeleting}>
+        Delete
+      </button>
     </TableRow>
   )
 }

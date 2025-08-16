@@ -48,7 +48,7 @@ function CabinTable() {
   // again use the function that we already created
 
   const { isLoading, data: cabins, error } = useQuery({
-    queryKey: ["cabin"],
+    queryKey: ["cabins"],
     // the data out of this A-Sync function will be stored
     // in cached 👇
     queryFn: getCabins,
