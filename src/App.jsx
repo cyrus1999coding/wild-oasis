@@ -29,7 +29,8 @@ const queryClient = new QueryClient({
     queries: {
       // 📌 : Stale time is basically the amount of time that data in the cache will stay fresh
       // so that it stay valid until it is Re-Fetched again
-      staleTime: 60 * 1000,
+      // staleTime: 60 * 1000,
+      staleTime: 0,
     }
   }
 })
