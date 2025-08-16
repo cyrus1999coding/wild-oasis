@@ -14,6 +14,14 @@ const Main = styled.main`
   background-color: var(--color-grey-50);
   padding: 4rem 4.8rem 6.4rem;
 `
+const Container = styled.div`
+  max-width: 120rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3.2rem;
+`
+
 
 function AppLayout() {
   return (
@@ -31,7 +39,9 @@ function AppLayout() {
           <AppLayout/> so <Outlet/> is not working for them because that's not a child route
           of the layout route in App.jsx
         */}
-        <Outlet/>
+        <Container>
+          <Outlet/>
+        </Container>
       </Main>
     </StyledAppLayout>
   );

@@ -12,6 +12,7 @@ import Login from "./pages/Login.jsx";
 import PageNotFound from "./pages/PageNotFound.jsx";
 import GlobalStyles from "./styles/GlobalStyles.js";
 import AppLayout from "./ui/AppLayout.jsx";
+import {Toaster} from "react-hot-toast";
 
 
 // 📌 The idea behind integrating React Query into our Application is very similar to what we
@@ -46,7 +47,7 @@ function App() {
     // 💡 so the similar Idea of having the data in one place and then Providing it to the whole
     // Component tree
     <QueryClientProvider client={queryClient}>
-      <ReactQueryDevtools initialIsOpen={false} />
+      <ReactQueryDevtools initialIsOpen={false}/>
       <GlobalStyles/>
       <BrowserRouter>
         <Routes>
@@ -81,6 +82,33 @@ function App() {
           <Route path="*" element={<PageNotFound/>}/>
         </Routes>
       </BrowserRouter>
+      {/* 📌 we will actually need to set that up right here again in our application
+         so similar to these global style and these <GlobalStyles/> and this
+         <ReactQueryDevtools> we need to add yet another self-closing component here in this case,
+         one that is responsible for Providing some options to our toaster
+         so this component is called a <Toaster/> because it will produce toasts,
+         and again, toasts are the name that we give to these notifications that we see 👇
+       */}
+      <Toaster
+        position="top-center"
+        gutter={12}
+        containerStyle={{margin: "8px"}}
+        toastOptions={{
+          success: {
+            duration: 3000,
+          },
+          error: {
+            duration: 5000,
+          },
+          style:{
+            fontStyle: "16px",
+            maxWidth:"500px",
+            padding:"16px 24px",
+            backgroundColor:"var(--color-gray-0)",
+            color:"var(--color-gray-700)",
+          }
+        }}
+      />
     </QueryClientProvider>
   );
 }

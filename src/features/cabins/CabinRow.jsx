@@ -2,6 +2,7 @@ import styled from "styled-components";
 import {formatCurrency} from "../../utils/helpers.js";
 import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {deleteCabin} from "../../services/apiCabins.js";
+import toast from "react-hot-toast";
 
 const TableRow = styled.div`
   display: grid;
@@ -57,7 +58,8 @@ function CabinRow({cabin}) {
 
     // 📌 we can make it special or at least a bit more helpful by also invalidating the cache as soon as the mutation is done
     onSuccess: () => {
-      alert("Cabin's successfully deleted");
+      toast.success("Cabin's successfully deleted");
+
       // 📌 thia invalidate queries function actually needs to be called on
       // the query client, so how do we get Access to the query Client instance on
       // App,jsx ?
@@ -67,7 +69,7 @@ function CabinRow({cabin}) {
     },
 
     // 📌 beside the onSuccess Handler, we also have onError Handler 👇
-    onError: (error) => alert(error.message),
+    onError: (error) => toast.error(error.message),
   })
   return (
     <TableRow role="row">
