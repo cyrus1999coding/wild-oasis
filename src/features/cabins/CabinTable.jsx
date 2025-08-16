@@ -47,6 +47,11 @@ function CabinTable() {
   // however, this is not what we're going to do, instead, we will
   // again use the function that we already created
 
+  // 📌 basically make this component 👇 Re-fetch the cabin Data "data: cabins" , so when
+  // The state here changes it will again Re-render this table .
+  // 📌 so looking at that "data: cabins", This cabins State here in nothing magical
+  // it's behind the scenes going to be just React State in the end, so whenever some new data is
+  // fetched by React Query, whenever the state updates, then as always the Component will Re-render .
   const { isLoading, data: cabins, error } = useQuery({
     queryKey: ["cabins"],
     // the data out of this A-Sync function will be stored
