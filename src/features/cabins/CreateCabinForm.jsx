@@ -1,15 +1,13 @@
-import styled from "styled-components";
-
 import Input from "../../ui/Input";
 import Form from "../../ui/Form";
 import Button from "../../ui/Button";
 import FileInput from "../../ui/FileInput";
 import Textarea from "../../ui/Textarea";
-import {useForm} from "react-hook-form";
-import {useMutation, useQueryClient} from "@tanstack/react-query";
-import {createCabin} from "../../services/apiCabins.js";
+import { useForm } from "react-hook-form";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { createCabin } from "../../services/apiCabins.js";
 import toast from "react-hot-toast";
-
+import FormRow from "../../ui/FormRow.jsx";
 
 function CreateCabinForm() {
   // 📌 : now it's time to set up that React Hook Form
@@ -20,10 +18,10 @@ function CreateCabinForm() {
   // any of them, and we won't need to create one Because now we
   // will handle everything about this form using this library
   // that we just installed 👇
-  // 📌 Manually Reast the form, so right after the form has been submitted, let's also reset it so to empty all the fields.
-  const {register, handleSubmit, reset, getValues, formState} = useForm();
+  // 📌 Manually Reset the form, so right after the form has been submitted, let's also reset it so to empty all the fields.
+  const { register, handleSubmit, reset, getValues, formState } = useForm();
 
-  const {errors} = formState;
+  const { errors } = formState;
   console.log(errors);
 
   // 📌 again we need our queryClient 👇
@@ -36,12 +34,12 @@ function CreateCabinForm() {
   // so a React Query mutation  ( so whenever
   // we change something just like Deleting in previous lecture
   // or Creating a new row like we're going to do now ) 👇
-  const {mutate, isLoading: isCreating} = useMutation({
-    // mutationFn: (newCanin) => createCabin(newCanin) 👇
+  const { mutate, isLoading: isCreating } = useMutation({
+    // mutationFn: (newCabin) => createCabin(newCabin) 👇
     mutationFn: createCabin,
     onSuccess: () => {
       toast.success("Cabin successfully created!");
-      queryClient.invalidateQueries({queryKey: ["cabins"]}); // ✅ correct
+      queryClient.invalidateQueries({ queryKey: ["cabins"] }); // ✅ correct
       // 📌 : after the Success just call the "reset" function of 👇
       reset();
 
@@ -86,89 +84,83 @@ function CreateCabinForm() {
     mutate(data);
   }
 
+  // 📌  This function here is not really that useful so logging something to the console
+  // is not really that important, and this is the only thing that we need this function for
+  // right now, Since the "errors" are coming from "formState", but anyway we'll just leave it here
+  // so that we know this is exists  👇 .
   function onError(errors) {
     console.log(errors);
   }
 
   return (
-    // second step : specify onSubmit form and call the
-    // handle submit function that we also received
-    // but here we really need to call it and what we need
-    // to call it with is 📌 our function that we want to be
-    // called whenever the form is Submitted
-
-    // 📌 this onSubmit will then be called with the
-    // actual data
-    // 📌 The second function will be called if the validation of the input fields goes wrong
-    // which is onError that we right just now
     <Form onSubmit={handleSubmit(onSubmit, onError)}>
-      <FormRow>
-        <Label htmlFor="maxCapacity">Maximum capacity</Label>
+      <FormRow label="Cabin name" error={errors?.name?.message}>
+        <Input
+          type="text"
+          id="name"
+          disabled={isCreating}
+          {...register("name", {
+            required: "This field is required",
+          })}
+        />
+      </FormRow>
+
+      <FormRow label="Maximum capacity" error={errors?.maxCapacity?.message}>
         <Input
           type="number"
           id="maxCapacity"
+          disabled={isCreating}
           {...register("maxCapacity", {
             required: "This field is required",
             //📌: we can also set the minimum value ( or maxValue )
             min: {
               value: 1,
               // 📌👇 : in case the validation fails
-              message: "Capacity should be at least one"
-            }
+              message: "Capacity should be at least one",
+            },
           })}
         />
       </FormRow>
 
-      <FormRow>
-        <Label htmlFor="regularPrice">Regular price</Label>
+      <FormRow label="Regular price" error={errors?.regularPrice?.message}>
         <Input
           type="number"
           id="regularPrice"
+          disabled={isCreating}
           {...register("regularPrice", {
             required: "This field is required",
             min: {
               value: 1,
-              // 📌👇 : in case the validation fails
-              message: "Capacity should be at least one"
-            }
+              // ✅ better message
+              message: "Regular price should be at least 1",
+            },
           })}
         />
       </FormRow>
 
-      <FormRow>
-        <Label htmlFor="discount">Discount</Label>
+      <FormRow label="Discount" error={errors?.discount?.message}>
         <Input
           type="number"
           id="discount"
+          disabled={isCreating}
           defaultValue={0}
           {...register("discount", {
             required: "This field is required",
-
-            // 📌 writing our own custom validation functions 👇
-            // and then we write a callback function and this callback gets as an argument the
-            // current value that is currently being input in the field , and here we can write
-            // any logic that we want and as soon as that logic returns true, them the field
-            // will be correctly validated and if the first value is not true the second part
-            // will get returned and will be the error message
-            // ❓ How do we get the other fields value ?
-            // 💡 nice function from useForm, which is called getValues
-            // 📌 so this is a nice case for writing our own validate function, but this
-            // can really be helpful in all kind of situations
-            // ❓ now how do we get these kind of error messages from our console.log here into
-            // our Application ? basically we want to display something in the UI,
-            // telling the user that something is wrong
-            // 💡 we can get this errors once again from useForm hook by using formState and
-            // then from that object we can read the errors property
-            validate: (value) => value <= getValues().regularPrice || "Discount should be less than regular price"
+            validate: (value) =>
+              value <= getValues().regularPrice ||
+              "Discount should be less than regular price",
           })}
         />
       </FormRow>
 
-      <FormRow>
-        <Label htmlFor="description">Description for website</Label>
+      <FormRow
+        label="Description for website"
+        error={errors?.description?.message}
+      >
         <Textarea
           type="number"
           id="description"
+          disabled={isCreating}
           defaultValue=""
           {...register("description", {
             required: "This field is required",
@@ -176,10 +168,10 @@ function CreateCabinForm() {
         />
       </FormRow>
 
-      <FormRow>
-        <Label htmlFor="image">Cabin photo</Label>
+      {/* 📌 for now just specify the label 👇 */}
+      <FormRow label="Cabin photo">
         {/*leave this one for later 👇*/}
-        <FileInput id="image" accept="image/*"/>
+        <FileInput id="image" accept="image/*" />
       </FormRow>
 
       <FormRow>
