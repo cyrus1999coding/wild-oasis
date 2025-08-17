@@ -1,5 +1,5 @@
 import Input from "./Input.jsx";
-import {styled} from "styled-components";
+import { styled } from "styled-components";
 
 const StyledFormRow = styled.div`
   display: grid;
@@ -37,9 +37,8 @@ const Error = styled.span`
   color: var(--color-red-700);
 `;
 
-// 📌 our trick, FromRow ==> StyledFormRow
-function FormRow({label, error, children}) {
-
+// 📌 our trick, FormRow ==> StyledFormRow
+function FormRow({ label, error, children }) {
   // 📌 This htmlFor="name" is basically always the id of the
   // input so the way that this works is that when we then
   // click the label, the input will be selected
@@ -47,11 +46,11 @@ function FormRow({label, error, children}) {
   // trick that we have never talked about, and that we never used
   return (
     <StyledFormRow>
-      {label <Label htmlFor="name">{label}</Label>}
+      {label && <Label htmlFor={children.props.id}>{label}</Label>}
       {children}
       {error && <Error>{error}</Error>}
     </StyledFormRow>
-  )
+  );
 }
 
 // 💡 👇 This Input here is what will be the children :
