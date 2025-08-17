@@ -1,57 +1,58 @@
-import supabase from "./supabase.js";
+import supabase, { supabaseUrl } from "./supabase.js";
 
+// ✅ Fetch all cabins
 export async function getCabins() {
-  const { data, error } = await supabase
-  .from("cabins")
-  .select("*");
+  const { data, error } = await supabase.from("cabins").select("*");
 
   if (error) {
     console.error(error);
-    throw new Error("cabin could not be loaded");
+    throw new Error("Cabins could not be loaded");
   }
 
   return data;
 }
 
-// 📌 we did RLS to this cabin table so we cant delete anything before we modify that
+// ✅ Delete a cabin by ID
 export async function deleteCabin(id) {
-  // the code in supabase, to delete rows 👇, but also we coul do it
-  // manually
-  const { data, error } = await supabase
-  .from("cabins")
-  .delete()
-  .eq("id", id);
+  const { data, error } = await supabase.from("cabins").delete().eq("id", id);
 
   if (error) {
     console.error(error);
-    throw new Error("cabin could not be deleted");
+    throw new Error("Cabin could not be deleted");
   }
 
   return data;
 }
 
-// 📌 just like before let's start by creating that function
-// here in our services
+// ✅ Create a new cabin and upload its image
 export async function createCabin(newCabin) {
-  // 📌 from supabase Docs, insert row 👇  :
+  // Unique name for image (avoid conflicts)
+  const imageName = `${Math.random()}-${newCabin.image.name}`.replace("/", "");
+
+  // Public URL to access image
+  const imagePath = `${supabaseUrl}/storage/v1/object/public/cabin-images/${imageName}`;
+
+  // 1. Insert cabin row (with image URL)
   const { data, error } = await supabase
   .from("cabins")
-  .insert([newCabin])
-  // .insert([
-  //   { some_column: 'someValue', other_column: 'otherValue' },
-  // ])
-  // 📌 the reason that .insert([newCabin])going to work is
-  // because the input Fields names in the Form in
-  // createCabinForm are exactly the same the ones that we
-  // have in the table regularPrice, discount, ...
-  // that's the Reason why here all we need to do is to pass
-  // in this Object into the array , but don't forget
-  // array itself right here .
+  .insert([{ ...newCabin, image: imagePath }])
   .select();
 
   if (error) {
     console.error(error);
-    throw new Error("cabin could not be created");
+    throw new Error("Cabin could not be created");
+  }
+
+  // 2. Upload actual image file to storage
+  const { error: storageError } = await supabase.storage
+  .from("cabin-images")
+  .upload(imageName, newCabin.image);
+
+  // 3. Roll back cabin if upload failed
+  if (storageError) {
+    await supabase.from("cabins").delete().eq("id", data[0].id);
+    console.error(storageError);
+    throw new Error("Image upload failed, cabin not created");
   }
 
   return data;

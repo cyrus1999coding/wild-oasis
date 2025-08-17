@@ -69,19 +69,12 @@ function CreateCabinForm() {
   // 📌 so the data from all the fields what we registered
   //
   function onSubmit(data) {
-    // 📌 we get all data that we want from this form,
-    // and it was really ez, right ?
-    // we didn't have to Create any new State variables and
-    // didn't have to attach some Event Handlers Manually
-    // all of this work Automatically
+    // For debugging
     console.log(data);
-    // 👆 : That's the reason why this data has exactly the
-    // shape of the data that we need to pass in here into
-    // Supabase when we want to Create a new Cabin
+    console.log("Selected image:", data.image[0]);
 
-    // 📌 now it's to ez, so for now we will assume that we don't have any errors in the
-    // form so that no fields are empty, and that all the data actually make sense.
-    mutate(data);
+    // Pass everything, but replace `image` with the actual file object
+    mutate({ ...data, image: data.image[0] });
   }
 
   // 📌  This function here is not really that useful so logging something to the console
@@ -171,7 +164,14 @@ function CreateCabinForm() {
       {/* 📌 for now just specify the label 👇 */}
       <FormRow label="Cabin photo">
         {/*leave this one for later 👇*/}
-        <FileInput id="image" accept="image/*" />
+        <FileInput
+          id="image"
+          accept="image/*"
+          // type="file" 📌 we'll set it in <FileInput>
+          {...register("image", {
+            required: "This field is required",
+          })}
+        />
       </FormRow>
 
       <FormRow>
