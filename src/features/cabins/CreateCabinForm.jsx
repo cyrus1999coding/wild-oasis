@@ -56,12 +56,13 @@ function CreateCabinForm() {
   // will handle everything about this form using this library
   // that we just installed 👇
   // 📌 Manually Reast the form, so right after the form has been submitted, let's also reset it so to empty all the fields.
-  const {register, handleSubmit, reset} = useForm();
+  const {register, handleSubmit, reset, getValues, formState} = useForm();
 
+  const {errors} = formState;
+  console.log(errors);
 
   // 📌 again we need our queryClient 👇
-  const queryClient = useQueryClient()
-
+  const queryClient = useQueryClient();
 
   // 📌 now we already have :
   // 1. our function on apiCabins
@@ -70,12 +71,12 @@ function CreateCabinForm() {
   // so a React Query mutation  ( so whenever
   // we change something just like Deleting in previous lecture
   // or Creating a new row like we're going to do now ) 👇
-  const {mutate, isLoading: isCreating } = useMutation({
+  const {mutate, isLoading: isCreating} = useMutation({
     // mutationFn: (newCanin) => createCabin(newCanin) 👇
     mutationFn: createCabin,
     onSuccess: () => {
       toast.success("Cabin successfully created!");
-      queryClient.invalidateQueries({ queryKey: ["cabins"] }); // ✅ correct
+      queryClient.invalidateQueries({queryKey: ["cabins"]}); // ✅ correct
       // 📌 : after the Success just call the "reset" function of 👇
       reset();
 
@@ -97,12 +98,10 @@ function CreateCabinForm() {
     // we will then want to invalidate the cabin's query again so
     // that this component ( cabinTable.jsx ) basically Re-Fetch
     //
-
     onError: (err) => {
       toast.error(err.message);
-    }
-  })
-
+    },
+  });
 
   // 📌 so the data from all the fields what we registered
   //
@@ -112,7 +111,7 @@ function CreateCabinForm() {
     // we didn't have to Create any new State variables and
     // didn't have to attach some Event Handlers Manually
     // all of this work Automatically
-    console.log(data)
+    console.log(data);
     // 👆 : That's the reason why this data has exactly the
     // shape of the data that we need to pass in here into
     // Supabase when we want to Create a new Cabin
@@ -120,6 +119,10 @@ function CreateCabinForm() {
     // 📌 now it's to ez, so for now we will assume that we don't have any errors in the
     // form so that no fields are empty, and that all the data actually make sense.
     mutate(data);
+  }
+
+  function onError(errors) {
+    console.log(errors);
   }
 
   return (
@@ -131,7 +134,9 @@ function CreateCabinForm() {
 
     // 📌 this onSubmit will then be called with the
     // actual data
-    <Form onSubmit={handleSubmit(onSubmit)}>
+    // 📌 The second function will be called if the validation of the input fields goes wrong
+    // which is onError that we right just now
+    <Form onSubmit={handleSubmit(onSubmit, onError)}>
       <FormRow>
         <Label htmlFor="name">Cabin name</Label>
         {/* 📌 with this React Hook Form,
@@ -147,11 +152,17 @@ function CreateCabinForm() {
             also Handle the result of an Error when
             Submitting the form we'll that for a bit later
          */}
+
+        {/* 📌 we can add some more stuff here to this register function, and in particular, we can, as the second Argument pass in an object for validation, so here we can do many things but th simplest one is to simply define the required property and here we can actually set an Error message
+         */}
         <Input
           type="text"
           id="name"
-          {...register("name")}
+          {...register("name", {
+            required: "This field is required",
+          })}
         />
+        {errors?.name?.message && <Error>{errors.name.message}</Error>}
       </FormRow>
 
       <FormRow>
@@ -159,7 +170,15 @@ function CreateCabinForm() {
         <Input
           type="number"
           id="maxCapacity"
-          {...register("maxCapacity")}
+          {...register("maxCapacity", {
+            required: "This field is required",
+            //📌: we can also set the minimum value ( or maxValue )
+            min: {
+              value: 1,
+              // 📌👇 : in case the validation fails
+              message: "Capacity should be at least one"
+            }
+          })}
         />
       </FormRow>
 
@@ -168,7 +187,14 @@ function CreateCabinForm() {
         <Input
           type="number"
           id="regularPrice"
-          {...register("regularPrice")}
+          {...register("regularPrice", {
+            required: "This field is required",
+            min: {
+              value: 1,
+              // 📌👇 : in case the validation fails
+              message: "Capacity should be at least one"
+            }
+          })}
         />
       </FormRow>
 
@@ -178,7 +204,26 @@ function CreateCabinForm() {
           type="number"
           id="discount"
           defaultValue={0}
-          {...register("discount")}
+          {...register("discount", {
+            required: "This field is required",
+
+            // 📌 writing our own custom validation functions 👇
+            // and then we write a callback function and this callback gets as an argument the
+            // current value that is currently being input in the field , and here we can write
+            // any logic that we want and as soon as that logic returns true, them the field
+            // will be correctly validated and if the first value is not true the second part
+            // will get returned and will be the error message
+            // ❓ How do we get the other fields value ?
+            // 💡 nice function from useForm, which is called getValues
+            // 📌 so this is a nice case for writing our own validate function, but this
+            // can really be helpful in all kind of situations
+            // ❓ now how do we get these kind of error messages from our console.log here into
+            // our Application ? basically we want to display something in the UI,
+            // telling the user that something is wrong
+            // 💡 we can get this errors once again from useForm hook by using formState and
+            // then from that object we can read the errors property
+            validate: (value) => value <= getValues().regularPrice || "Discount should be less than regular price"
+          })}
         />
       </FormRow>
 
@@ -188,7 +233,9 @@ function CreateCabinForm() {
           type="number"
           id="description"
           defaultValue=""
-          {...register("description")}
+          {...register("description", {
+            required: "This field is required",
+          })}
         />
       </FormRow>
 
