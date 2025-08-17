@@ -10,41 +10,6 @@ import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {createCabin} from "../../services/apiCabins.js";
 import toast from "react-hot-toast";
 
-const FormRow = styled.div`
-  display: grid;
-  align-items: center;
-  grid-template-columns: 24rem 1fr 1.2fr;
-  gap: 2.4rem;
-
-  padding: 1.2rem 0;
-
-  &:first-child {
-    padding-top: 0;
-  }
-
-  &:last-child {
-    padding-bottom: 0;
-  }
-
-  &:not(:last-child) {
-    border-bottom: 1px solid var(--color-grey-100);
-  }
-
-  &:has(button) {
-    display: flex;
-    justify-content: flex-end;
-    gap: 1.2rem;
-  }
-`;
-
-const Label = styled.label`
-  font-weight: 500;
-`;
-
-const Error = styled.span`
-  font-size: 1.4rem;
-  color: var(--color-red-700);
-`;
 
 function CreateCabinForm() {
   // 📌 : now it's time to set up that React Hook Form
@@ -137,34 +102,6 @@ function CreateCabinForm() {
     // 📌 The second function will be called if the validation of the input fields goes wrong
     // which is onError that we right just now
     <Form onSubmit={handleSubmit(onSubmit, onError)}>
-      <FormRow>
-        <Label htmlFor="name">Cabin name</Label>
-        {/* 📌 with this React Hook Form,
-          and result of calling this register will be these
-           Props that we can see in Component Devtool Tap ,
-           which is onBlur: f(){} , onChange: f(){}
-
-           first step : Register All the input fields that we
-            actually want to react hook form to Handle
-
-            📍 : this register can become a bit more
-            complex by adding some validators, and we can then
-            also Handle the result of an Error when
-            Submitting the form we'll that for a bit later
-         */}
-
-        {/* 📌 we can add some more stuff here to this register function, and in particular, we can, as the second Argument pass in an object for validation, so here we can do many things but th simplest one is to simply define the required property and here we can actually set an Error message
-         */}
-        <Input
-          type="text"
-          id="name"
-          {...register("name", {
-            required: "This field is required",
-          })}
-        />
-        {errors?.name?.message && <Error>{errors.name.message}</Error>}
-      </FormRow>
-
       <FormRow>
         <Label htmlFor="maxCapacity">Maximum capacity</Label>
         <Input
