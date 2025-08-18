@@ -1,8 +1,9 @@
 import Form from "../../ui/Form";
 import FormRow from "../../ui/FormRow";
 import Input from "../../ui/Input";
-import { useSettings } from "./useSettings.js";
 import Spinner from "../../ui/Spinner.jsx";
+import { useSettings } from "./useSettings.js";
+import { useUpdateSetting } from "./useUpdateSetting.js";
 
 function UpdateSettingsForm() {
   const {
@@ -15,7 +16,18 @@ function UpdateSettingsForm() {
     } = {},
   } = useSettings();
 
+  const { isUpdating, updateSetting } = useUpdateSetting();
+
   if (isLoading) return <Spinner />;
+
+  function handleUpdate(e, field) {
+    // Convert input to a number
+    const value = Number(e.target.value);
+    if (isNaN(value)) return;
+
+    // Update the specific field in Supabase
+    updateSetting({ [field]: value });
+  }
 
   return (
     <Form>
@@ -24,6 +36,8 @@ function UpdateSettingsForm() {
           type="number"
           id="min-nights"
           defaultValue={minBookingLength}
+          onBlur={e => handleUpdate(e, "minBookingLength")}
+          disabled={isUpdating}
         />
       </FormRow>
 
@@ -32,6 +46,8 @@ function UpdateSettingsForm() {
           type="number"
           id="max-nights"
           defaultValue={maxBookingLength}
+          onBlur={e => handleUpdate(e, "maxBookingLength")}
+          disabled={isUpdating}
         />
       </FormRow>
 
@@ -40,6 +56,8 @@ function UpdateSettingsForm() {
           type="number"
           id="max-guests"
           defaultValue={maxGuestsPerBooking}
+          onBlur={e => handleUpdate(e, "maxGuestsPerBooking")}
+          disabled={isUpdating}
         />
       </FormRow>
 
@@ -48,6 +66,8 @@ function UpdateSettingsForm() {
           type="number"
           id="breakfast-price"
           defaultValue={breakfastPrice}
+          onBlur={e => handleUpdate(e, "breakfastPrice")}
+          disabled={isUpdating}
         />
       </FormRow>
     </Form>
