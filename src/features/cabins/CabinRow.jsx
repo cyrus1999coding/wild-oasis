@@ -1,10 +1,11 @@
 import styled from "styled-components";
-import { formatCurrency } from "../../utils/helpers.js";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteCabin } from "../../services/apiCabins.js";
-import toast from "react-hot-toast";
-import { useState } from "react";
+import {useState} from "react";
+
+import {useDeleteCabin} from "./useDeleteCabin.js";
+
+import {formatCurrency} from "../../utils/helpers.js";
 import CreateCabinForm from "./CreateCabinForm.jsx";
+
 
 const TableRow = styled.div`
   display: grid;
@@ -45,44 +46,31 @@ const Discount = styled.div`
   color: var(--color-green-700);
 `;
 
-function CabinRow({ cabin }) {
-  const { id: cabinId, name, maxCapacity, regularPrice, discount, image } = cabin;
+function CabinRow({cabin}) {
   const [showForm, setShowForm] = useState(false);
-  const queryClient = useQueryClient();
+  const {isDeleting, deleteCabin} = useDeleteCabin();
 
-  // ✅ useMutation for actions that change data (delete in this case)
-  const { isLoading: isDeleting, mutate } = useMutation({
-    mutationFn: deleteCabin, // delete cabin by id
-
-    // After success → show toast + refresh cabin list
-    onSuccess: () => {
-      toast.success("Cabin deleted");
-      queryClient.invalidateQueries({ queryKey: ["cabins"] });
-    },
-
-    // If error → show toast
-    onError: (error) => toast.error(error.message),
-  });
+  const {id: cabinId, name, maxCapacity, regularPrice, discount, image} = cabin;
 
   return (
     <>
       <TableRow role="row">
-        <Img src={image} />
+        <Img src={image}/>
         <Cabin>{name}</Cabin>
         <div>Fits up to {maxCapacity} guests</div>
         <Price>{formatCurrency(regularPrice)}</Price>
-        <Discount>{formatCurrency(discount)}</Discount>
+        {discount ? <Discount>{formatCurrency(discount)}</Discount> : <span>&medash;</span>}
         <div>
           {/* Toggle edit form */}
           <button onClick={() => setShowForm((show) => !show)}>Edit</button>
-          <button onClick={() => mutate(cabinId)} disabled={isDeleting}>
+          <button onClick={() => deleteCabin(cabinId)} disabled={isDeleting}>
             Delete
           </button>
         </div>
       </TableRow>
 
       {/* Show edit form below row if toggled */}
-      {showForm && <CreateCabinForm cabinToEdit={cabin} />}
+      {showForm && <CreateCabinForm cabinToEdit={cabin}/>}
     </>
   );
 }
