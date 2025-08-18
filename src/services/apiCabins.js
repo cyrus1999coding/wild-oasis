@@ -1,58 +1,54 @@
 import supabase, { supabaseUrl } from "./supabase.js";
 
-// ✅ Fetch all cabins
+// Get all cabins
 export async function getCabins() {
   const { data, error } = await supabase.from("cabins").select("*");
-
   if (error) {
     console.error(error);
-    throw new Error("Cabins could not be loaded");
+    throw new Error("Failed to load cabins");
   }
-
   return data;
 }
 
-// ✅ Delete a cabin by ID
+// Delete cabin by ID
 export async function deleteCabin(id) {
   const { data, error } = await supabase.from("cabins").delete().eq("id", id);
-
   if (error) {
     console.error(error);
-    throw new Error("Cabin could not be deleted");
+    throw new Error("Failed to delete cabin");
   }
-
   return data;
 }
 
-// ✅ Create a new cabin and upload its image
-export async function createCabin(newCabin) {
-  // Unique name for image (avoid conflicts)
+// Create or update cabin
+export async function createEditCabin(newCabin, id) {
+  const hasImagePath = newCabin.image?.startsWith?.(supabaseUrl);
   const imageName = `${Math.random()}-${newCabin.image.name}`.replace("/", "");
+  const imagePath = hasImagePath
+    ? newCabin.image
+    : `${supabaseUrl}/storage/v1/object/public/cabin-images/${imageName}`;
 
-  // Public URL to access image
-  const imagePath = `${supabaseUrl}/storage/v1/object/public/cabin-images/${imageName}`;
+  // Insert or update cabin
+  let query = supabase.from("cabins");
+  if (!id) query = query.insert([{ ...newCabin, image: imagePath }]);
+  if (id) query = query.update({ ...newCabin, image: imagePath }).eq("id", id);
 
-  // 1. Insert cabin row (with image URL)
-  const { data, error } = await supabase
-  .from("cabins")
-  .insert([{ ...newCabin, image: imagePath }])
-  .select();
-
+  const { data, error } = await query.select().single();
   if (error) {
     console.error(error);
-    throw new Error("Cabin could not be created");
+    throw new Error("Failed to save cabin");
   }
 
-  // 2. Upload actual image file to storage
+  // Upload image to storage
   const { error: storageError } = await supabase.storage
   .from("cabin-images")
   .upload(imageName, newCabin.image);
 
-  // 3. Roll back cabin if upload failed
+  // Rollback if upload fails
   if (storageError) {
-    await supabase.from("cabins").delete().eq("id", data[0].id);
+    await supabase.from("cabins").delete().eq("id", data.id);
     console.error(storageError);
-    throw new Error("Image upload failed, cabin not created");
+    throw new Error("Image upload failed");
   }
 
   return data;
