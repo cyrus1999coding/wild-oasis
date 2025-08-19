@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import {useForm} from "react-hook-form";
 
 import Input from "../../ui/Input";
 import Form from "../../ui/Form";
@@ -7,23 +7,23 @@ import FileInput from "../../ui/FileInput";
 import Textarea from "../../ui/Textarea";
 import FormRow from "../../ui/FormRow.jsx";
 
-import { useCreateCabin } from "./useCreateCabin.js";
-import { useEditCabin } from "./useEditCabin.js";
+import {useCreateCabin} from "./useCreateCabin.js";
+import {useEditCabin} from "./useEditCabin.js";
 
-function CreateCabinForm({ cabinToEdit = {} }) {
+function CreateCabinForm({cabinToEdit = {}, onCloseModal}) {
   // Extract ID (if editing)
-  const { id: editId, ...editValues } = cabinToEdit;
+  const {id: editId, ...editValues} = cabinToEdit;
   const isEditSession = Boolean(editId);
 
   // React Hook Form setup
-  const { register, handleSubmit, reset, getValues, formState } = useForm({
+  const {register, handleSubmit, reset, getValues, formState} = useForm({
     defaultValues: isEditSession ? editValues : {},
   });
-  const { errors } = formState;
+  const {errors} = formState;
 
   // Mutations
-  const { isCreating, createCabin } = useCreateCabin();
-  const { isEditing, editCabin } = useEditCabin();
+  const {isCreating, createCabin} = useCreateCabin();
+  const {isEditing, editCabin} = useEditCabin();
 
   const isWorking = isCreating || isEditing;
 
@@ -33,13 +33,23 @@ function CreateCabinForm({ cabinToEdit = {} }) {
 
     if (isEditSession) {
       editCabin(
-        { newCabinData: { ...data, image }, id: editId },
-        { onSuccess: () => reset() }
+        {newCabinData: {...data, image}, id: editId},
+        {
+          onSuccess: () => {
+            reset();
+            onCloseModal?.();
+          },
+        }
       );
     } else {
       createCabin(
-        { ...data, image },
-        { onSuccess: () => reset() }
+        {...data, image},
+        {
+          onSuccess: () => {
+            reset();
+            onCloseModal?.();
+          },
+        }
       );
     }
   }
@@ -50,14 +60,14 @@ function CreateCabinForm({ cabinToEdit = {} }) {
   }
 
   return (
-    <Form onSubmit={handleSubmit(onSubmit, onError)}>
+    <Form onSubmit={handleSubmit(onSubmit, onError)} type={onCloseModal ? "modal" : "regular"}>
       {/* Cabin name */}
       <FormRow label="Cabin name" error={errors?.name?.message}>
         <Input
           type="text"
           id="name"
           disabled={isWorking}
-          {...register("name", { required: "This field is required" })}
+          {...register("name", {required: "This field is required"})}
         />
       </FormRow>
 
@@ -69,7 +79,7 @@ function CreateCabinForm({ cabinToEdit = {} }) {
           disabled={isWorking}
           {...register("maxCapacity", {
             required: "This field is required",
-            min: { value: 1, message: "Capacity should be at least one" },
+            min: {value: 1, message: "Capacity should be at least one"},
           })}
         />
       </FormRow>
@@ -82,7 +92,7 @@ function CreateCabinForm({ cabinToEdit = {} }) {
           disabled={isWorking}
           {...register("regularPrice", {
             required: "This field is required",
-            min: { value: 1, message: "Regular price should be at least 1" },
+            min: {value: 1, message: "Regular price should be at least 1"},
           })}
         />
       </FormRow>
@@ -111,7 +121,7 @@ function CreateCabinForm({ cabinToEdit = {} }) {
         <Textarea
           id="description"
           disabled={isWorking}
-          {...register("description", { required: "This field is required" })}
+          {...register("description", {required: "This field is required"})}
         />
       </FormRow>
 
@@ -128,7 +138,9 @@ function CreateCabinForm({ cabinToEdit = {} }) {
 
       {/* Buttons */}
       <FormRow>
-        <Button variation="secondary" type="reset">
+        {/* Calling the function with the Optional chaining Operator and that mean if
+         onCloseModal is undefined in certain situations, the onCloseModal wouldn't get called   */}
+        <Button variation="secondary" type="reset" onClick={() => onCloseModal?.()}>
           Cancel
         </Button>
         <Button disabled={isWorking}>
