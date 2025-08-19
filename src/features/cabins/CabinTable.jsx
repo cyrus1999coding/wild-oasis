@@ -36,12 +36,16 @@ export default function CabinTable() {
         <div></div>
       </Table.Header>
 
-      {/*📌 We could do this, However is kind of ugly and we can do it in a much better way*/}
-      <Table.Body>
-        {cabins.map((cabin) => (
-          <CabinRow cabin={cabin} key={cabin.id}/>
-        ))}
-      </Table.Body>
+      {/*📌 Instead what we want to do, Actually have this "Table.Body" as self closing Element
+        and then, we simply want to pass in :
+         1. The cabin's data
+         2. The instructions on how this table body should actually render
+         📌 That where the render prop comes into play
+       */}
+      <Table.Body data={cabins} render={(cabin) => (
+        <CabinRow cabin={cabin} key={cabin.id}/>
+      )}/>
+
     </Table>
   );
 }
