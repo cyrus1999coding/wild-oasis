@@ -82,7 +82,7 @@ function Open({ children, opens: opensWindowName }) {
 
 function Window({ children, name }) {
   const { openName, close } = useContext(ModalContext);
-  useOutsideClick(close)
+  const ref = useOutsideClick(close)
 
   if (name !== openName) return null;
 
