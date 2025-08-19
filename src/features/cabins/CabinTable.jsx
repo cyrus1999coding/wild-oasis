@@ -36,9 +36,12 @@ export default function CabinTable() {
         <div></div>
       </Table.Header>
 
-      {cabins.map((cabin) => (
-        <CabinRow cabin={cabin} key={cabin.id}/>
-      ))}
+      {/*📌 We could do this, However is kind of ugly and we can do it in a much better way*/}
+      <Table.Body>
+        {cabins.map((cabin) => (
+          <CabinRow cabin={cabin} key={cabin.id}/>
+        ))}
+      </Table.Body>
     </Table>
   );
 }
