@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import {useState} from "react";
+
 
 import {useDeleteCabin} from "./useDeleteCabin.js";
 
@@ -7,6 +7,7 @@ import {formatCurrency} from "../../utils/helpers.js";
 import CreateCabinForm from "./CreateCabinForm.jsx";
 import {HiPencil, HiSquare2Stack, HiTrash} from "react-icons/hi2";
 import {useCreateCabin} from "./useCreateCabin.js";
+import Modal from "../../ui/Modal.jsx";
 
 
 const TableRow = styled.div`
@@ -49,7 +50,6 @@ const Discount = styled.div`
 `;
 
 function CabinRow({cabin}) {
-  const [showForm, setShowForm] = useState(false);
   const {isDeleting, deleteCabin} = useDeleteCabin();
   const {isCreating,createCabin} = useCreateCabin();
 
@@ -65,7 +65,6 @@ function CabinRow({cabin}) {
 
 
   return (
-    <>
       <TableRow role="row">
         <Img src={image}/>
         <Cabin>{name}</Cabin>
@@ -74,17 +73,23 @@ function CabinRow({cabin}) {
         {discount ? <Discount>{formatCurrency(discount)}</Discount> : <span>&medash;</span>}
         <div>
           <button disabled={isCreating} onClick={handleDuplicate}><HiSquare2Stack/></button>
-          {/* Toggle edit form */}
-          <button onClick={() => setShowForm((show) => !show)}><HiPencil/></button>
+
+          <Modal>
+            <Modal.Open opens="edit">
+              <button>
+                <HiPencil/>
+              </button>
+            </Modal.Open>
+            <Modal.Window name="edit">
+              <CreateCabinForm cabinToEdit={cabin}/>
+            </Modal.Window>
+          </Modal>
+
           <button onClick={() => deleteCabin(cabinId)} disabled={isDeleting}>
             <HiTrash/>
           </button>
         </div>
       </TableRow>
-
-      {/* Show edit form below row if toggled */}
-      {showForm && <CreateCabinForm cabinToEdit={cabin}/>}
-    </>
   );
 }
 
