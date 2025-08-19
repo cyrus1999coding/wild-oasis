@@ -3,6 +3,7 @@ import Spinner from "../../ui/Spinner.jsx";
 import styled from "styled-components";
 import CabinRow from "./CabinRow.jsx";
 import Table from "../../ui/Table.jsx";
+import Menus from "../../ui/Menus.jsx";
 
 const TableHeader = styled.header`
   display: grid;
@@ -26,6 +27,8 @@ export default function CabinTable() {
   if (error) return <p>Failed to load cabins 😢</p>; // optional error UI
 
   return (
+    <Menus>
+
     <Table columns="0.6fr 1.8fr 2.2fr 1fr 1fr 1fr">
       <Table.Header>
         <div></div>
@@ -36,16 +39,11 @@ export default function CabinTable() {
         <div></div>
       </Table.Header>
 
-      {/*📌 Instead what we want to do, Actually have this "Table.Body" as self closing Element
-        and then, we simply want to pass in :
-         1. The cabin's data
-         2. The instructions on how this table body should actually render
-         📌 That where the render prop comes into play
-       */}
       <Table.Body data={cabins} render={(cabin) => (
         <CabinRow cabin={cabin} key={cabin.id}/>
       )}/>
-
     </Table>
+
+    </Menus>
   );
 }
