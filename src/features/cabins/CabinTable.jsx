@@ -2,14 +2,8 @@ import {useCabin} from "./useCabins.js";
 import Spinner from "../../ui/Spinner.jsx";
 import styled from "styled-components";
 import CabinRow from "./CabinRow.jsx";
+import Table from "../../ui/Table.jsx";
 
-const Table = styled.div`
-  border: 1px solid var(--color-grey-200);
-  font-size: 1.4rem;
-  background-color: var(--color-grey-0);
-  border-radius: 7px;
-  overflow: hidden;
-`;
 const TableHeader = styled.header`
   display: grid;
   grid-template-columns: 0.6fr 1.8fr 2.2fr 1fr 1fr 1fr;
@@ -32,15 +26,15 @@ export default function CabinTable() {
   if (error) return <p>Failed to load cabins 😢</p>; // optional error UI
 
   return (
-    <Table role="table">
-      <TableHeader role="row">
+    <Table columns="0.6fr 1.8fr 2.2fr 1fr 1fr 1fr">
+      <Table.Header>
         <div></div>
         <div>cabin</div>
         <div>capacity</div>
         <div>price</div>
         <div>discount</div>
         <div></div>
-      </TableHeader>
+      </Table.Header>
 
       {cabins.map((cabin) => (
         <CabinRow cabin={cabin} key={cabin.id}/>
