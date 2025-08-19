@@ -8,6 +8,7 @@ import CreateCabinForm from "./CreateCabinForm.jsx";
 import {HiPencil, HiSquare2Stack, HiTrash} from "react-icons/hi2";
 import {useCreateCabin} from "./useCreateCabin.js";
 import Modal from "../../ui/Modal.jsx";
+import ConfirmDelete from "../../ui/ConfirmDelete.jsx";
 
 
 const TableRow = styled.div`
@@ -51,45 +52,55 @@ const Discount = styled.div`
 
 function CabinRow({cabin}) {
   const {isDeleting, deleteCabin} = useDeleteCabin();
-  const {isCreating,createCabin} = useCreateCabin();
+  const {isCreating, createCabin} = useCreateCabin();
 
-  const {id: cabinId, name, maxCapacity, regularPrice, discount, image,description} = cabin;
+  const {id: cabinId, name, maxCapacity, regularPrice, discount, image, description} = cabin;
 
   function handleDuplicate() {
     createCabin({
       name: `Copy of ${name}`,
-      maxCapacity, regularPrice, discount, image,description
+      maxCapacity, regularPrice, discount, image, description
     })
   }
 
 
-
   return (
-      <TableRow role="row">
-        <Img src={image}/>
-        <Cabin>{name}</Cabin>
-        <div>Fits up to {maxCapacity} guests</div>
-        <Price>{formatCurrency(regularPrice)}</Price>
-        {discount ? <Discount>{formatCurrency(discount)}</Discount> : <span>&medash;</span>}
-        <div>
-          <button disabled={isCreating} onClick={handleDuplicate}><HiSquare2Stack/></button>
+    <TableRow role="row">
+      <Img src={image}/>
+      <Cabin>{name}</Cabin>
+      <div>Fits up to {maxCapacity} guests</div>
+      <Price>{formatCurrency(regularPrice)}</Price>
+      {discount ? <Discount>{formatCurrency(discount)}</Discount> : <span>&medash;</span>}
+      <div>
+        <button disabled={isCreating} onClick={handleDuplicate}><HiSquare2Stack/></button>
 
-          <Modal>
-            <Modal.Open opens="edit">
-              <button>
-                <HiPencil/>
-              </button>
-            </Modal.Open>
-            <Modal.Window name="edit">
-              <CreateCabinForm cabinToEdit={cabin}/>
-            </Modal.Window>
-          </Modal>
+        <Modal>
+          <Modal.Open opens="edit">
+            <button>
+              <HiPencil/>
+            </button>
+          </Modal.Open>
+          <Modal.Window name="edit">
+            <CreateCabinForm cabinToEdit={cabin}/>
+          </Modal.Window>
 
-          <button onClick={() => deleteCabin(cabinId)} disabled={isDeleting}>
-            <HiTrash/>
-          </button>
-        </div>
-      </TableRow>
+          <Modal.Open>
+            <button>
+              <HiTrash/>
+            </button>
+          </Modal.Open>
+          <Modal.Window>
+            <ConfirmDelete
+              resourceName='cabins'
+              disabled={isDeleting}
+              onConfirm={() => deleteCabin(cabinId)}
+            />
+          </Modal.Window>
+        </Modal>
+
+
+      </div>
+    </TableRow>
   );
 }
 
