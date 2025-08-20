@@ -51,6 +51,7 @@ function Filter({ filterField, options }) {
           key={option.value}
           onClick={() => handleClick(option.value)}
           $active={option.value === currentFilter} // 👈 transient prop (no warning)
+          disabled={option.value === currentFilter}
         >
           {option.label}
         </FilterButton>
