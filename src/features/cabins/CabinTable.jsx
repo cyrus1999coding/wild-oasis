@@ -4,6 +4,7 @@ import styled from "styled-components";
 import CabinRow from "./CabinRow.jsx";
 import Table from "../../ui/Table.jsx";
 import Menus from "../../ui/Menus.jsx";
+import {useSearchParams} from "react-router-dom";
 
 const TableHeader = styled.header`
   display: grid;
@@ -22,10 +23,22 @@ const TableHeader = styled.header`
 
 export default function CabinTable() {
   const {isLoading, cabins, error} = useCabin();
+  const [searchParams] = useSearchParams();
 
   if (isLoading) return <Spinner/>;
   if (error) return <p>Failed to load cabins 😢</p>; // optional error UI
 
+  const filterValue = searchParams.get("discount") || "all";
+
+  let filteredCabins = cabins;
+
+  if (filterValue === "no-discount") {
+    filteredCabins = cabins.filter((cabin) => cabin.discount === 0);
+  }
+
+  if (filterValue === "with-discount") {
+    filteredCabins = cabins.filter((cabin) => cabin.discount > 0);
+  }
   return (
     <Menus>
 
@@ -39,7 +52,10 @@ export default function CabinTable() {
         <div></div>
       </Table.Header>
 
-      <Table.Body data={cabins} render={(cabin) => (
+      <Table.Body
+        // data={cabins}
+        data={filteredCabins}
+        render={(cabin) => (
         <CabinRow cabin={cabin} key={cabin.id}/>
       )}/>
     </Table>
