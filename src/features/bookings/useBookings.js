@@ -11,10 +11,15 @@ export function useBookings(){
     {field:"status",value:filterValue}
     // {field:"totalPrice",value:5000, method: "gte"}
 
+  //SORT
+  const sortByRow = searchParams.get("sortBy") || "startDate-desc";
+  const [field, direction] = sortByRow.split("-");
+  const sortBy = {field, direction};
+
   const { isLoading, data: bookings, error } = useQuery({
-    queryKey: ["bookings",filter], // unique cache key
+    queryKey: ["bookings",filter,sortBy], // unique cache key
     queryFn:()=> getBookings({
-      filter
+      filter, sortBy
     }), // fetch function (must return a promise)
   });
 
