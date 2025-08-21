@@ -16,14 +16,18 @@ export function useBookings(){
   const [field, direction] = sortByRow.split("-");
   const sortBy = {field, direction};
 
-  const { isLoading, data: bookings, error } = useQuery({
+  const {
+    isLoading,
+    data:{data: bookings, count} ,
+    error
+  } = useQuery({
     queryKey: ["bookings",filter,sortBy], // unique cache key
     queryFn:()=> getBookings({
       filter, sortBy
     }), // fetch function (must return a promise)
   });
 
-  return {isLoading,bookings,error}
+  return {isLoading,bookings,error,count}
 }
 
 
