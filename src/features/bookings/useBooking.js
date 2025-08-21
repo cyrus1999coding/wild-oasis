@@ -8,7 +8,7 @@ export function useBooking() {
   const { bookingId } = useParams();
 
   const { isLoading, data: booking, error } = useQuery({
-    queryKey: ["booking"],           // unique cache key
+    queryKey: ["booking",bookingId],           // unique cache key
     queryFn: () => getBooking(bookingId), // fetch booking by ID
 
     // 📌 Remember that React Query by default will try to fetch data three times
