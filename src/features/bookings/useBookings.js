@@ -18,14 +18,13 @@ export function useBookings(){
 
   const {
     isLoading,
-    data:{data: bookings, count} ,
+    data = { data: [], count: 0 },
     error
   } = useQuery({
-    queryKey: ["bookings",filter,sortBy], // unique cache key
-    queryFn:()=> getBookings({
-      filter, sortBy
-    }), // fetch function (must return a promise)
+    queryKey: ["bookings", filter, sortBy],
+    queryFn: () => getBookings({ filter, sortBy }),
   });
+  const { data: bookings, count } = data;
 
   return {isLoading,bookings,error,count}
 }
