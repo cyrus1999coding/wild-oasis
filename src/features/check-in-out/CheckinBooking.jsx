@@ -14,6 +14,7 @@ import {useMoveBack} from "../../hooks/useMoveBack";
 import {useBooking} from "../bookings/useBooking.js";
 import {formatCurrency} from "../../utils/helpers.js";
 import {useCheckin} from "./useCheckin.js";
+import {useSettings} from "../settings/useSettings.js";
 
 const Box = styled.div`
   background-color: var(--color-grey-0);
@@ -28,6 +29,11 @@ function CheckinBooking() {
 
   const {booking, isLoading} = useBooking();
 
+  // ✅ Correct object destructuring
+  const {settings, isLoading: isLoadingSettings} = useSettings();
+
+  const [addBreakfast, setAddBreakfast] = useState(false);
+
   // Sync local state with booking data
   useEffect(() => {
     setConfirmPaid(booking?.isPaid ?? false);
@@ -36,7 +42,7 @@ function CheckinBooking() {
   const moveBack = useMoveBack();
   const {checkin, isCheckingIn} = useCheckin();
 
-  if (isLoading) return <Spinner/>;
+  if (isLoading || isLoadingSettings) return <Spinner/>;
 
   const {
     id: bookingId,
@@ -47,9 +53,22 @@ function CheckinBooking() {
     numNights,
   } = booking;
 
+  const optionalBreakfastPrice =
+    settings.breakfastPrice * numNights * numGuests;
+
   function handleCheckin() {
     if (!confirmPaid) return;
-    checkin(bookingId)
+    if (addBreakfast) {
+      checkin({
+        bookingId, breakfast: {
+          hasBreakfast: true,
+          extrasPrice: optionalBreakfastPrice,
+          totalPrice: totalPrice + optionalBreakfastPrice,
+        }
+      })
+    } else {
+      checkin({bookingId, breakfast: {}});
+    }
   }
 
   return (
@@ -61,6 +80,22 @@ function CheckinBooking() {
 
       <BookingDataBox booking={booking}/>
 
+      {!hasBreakfast && (
+        <Box>
+          <Checkbox
+            checked={addBreakfast}
+            onChange={() => {
+              setAddBreakfast((add) => !add);
+              setConfirmPaid(false);
+            }}
+            id="breakfast"
+          >
+            Want to add breakfast for {formatCurrency(optionalBreakfastPrice)}?
+          </Checkbox>
+
+        </Box>
+      )}
+
       <Box>
         <Checkbox
           checked={confirmPaid} // controlled checkbox
@@ -68,12 +103,22 @@ function CheckinBooking() {
           id="confirm"
           disabled={confirmPaid || isCheckingIn}
         >
-          I confirm that {guests.FullName} has paid the total amount of {formatCurrency(totalPrice)}
+          I confirm that {guests.FullName} has paid the total amount of{" "}
+          {!addBreakfast
+            ? formatCurrency(totalPrice)
+            : `${formatCurrency(totalPrice + optionalBreakfastPrice)} 
+            (${formatCurrency(totalPrice)} + ${formatCurrency(optionalBreakfastPrice)})`}
+
         </Checkbox>
       </Box>
 
       <ButtonGroup>
-        <Button onClick={handleCheckin} disabled={!confirmPaid || isCheckingIn}>Check in booking #{bookingId}</Button>
+        <Button
+          onClick={handleCheckin}
+          disabled={!confirmPaid || isCheckingIn}
+        >
+          Check in booking #{bookingId}
+        </Button>
         <Button variation="secondary" onClick={moveBack}>
           Back
         </Button>
