@@ -9,6 +9,9 @@ export function useUser() {
   // 📌 here again we use useQuery which is on the big reasons why
   // we choose to manage the state always with React Query
   const {isLoading, data: user} = useQuery({
+
+    // 📌 then here, in this use user that will be called later and which uses the same query key,
+    // React will then simply get this data from the cache, So just like in all other situations
     queryKey: ["user"],
     queryFn: getCurrentUser,
   })

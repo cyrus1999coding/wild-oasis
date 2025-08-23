@@ -1,9 +1,10 @@
-import {useMutation} from "@tanstack/react-query";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {login as loginApi} from "../../services/apiAuth.js";
 import {useNavigate} from "react-router-dom";
 import toast from "react-hot-toast";
 
 function useLogin() {
+  const queryClient = useQueryClient();
   const navigate = useNavigate()
 
   const {mutate: login, isLoading} = useMutation({
@@ -15,7 +16,10 @@ function useLogin() {
     // 📌 Here we can also log the new user to the console, Because remember that here in the
     // "onSuccess" Handler we can actually get the data that was received from the function as
     // an input
+
+    // This basically allows us to manually set some data into the React Query Cache
     onSuccess: (user) => {
+      queryClient.setQueriesData(["user", user])
       navigate("/dashboard");
     },
 
