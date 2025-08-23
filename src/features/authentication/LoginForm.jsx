@@ -16,7 +16,17 @@ function LoginForm() {
     e.preventDefault();
     if (!email || !password) return;
 
-    login({email, password})
+    // 🧠 Remember this login is a MutateFn, So we can set some options here
+    // 📌 in this case we can not add this options right into to "useLogin()"
+    // ❌ So we can not clear this fields here, Because in there we don't have access to the
+    // state variables in there, 💡: Therefore we need to do that outside
+
+    login({email, password},{
+      onSettled:()=>{
+        setEmail("");
+        setPassword("");
+      }
+    })
   }
 
   return (
