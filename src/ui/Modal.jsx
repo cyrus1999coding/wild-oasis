@@ -73,6 +73,7 @@ function Modal({ children }) {
 function Open({ children, opens: opensWindowName }) {
   const { open } = useContext(ModalContext);
 
+  // Wraps a trigger element (like a button) and opens the modal when clicked
   return cloneElement(children, {
     onClick: () => open(opensWindowName),
   });
@@ -80,22 +81,27 @@ function Open({ children, opens: opensWindowName }) {
 
 function Window({ children, name }) {
   const { openName, close } = useContext(ModalContext);
-  const ref = useOutsideClick(close)
+  const ref = useOutsideClick(close);
 
   if (name !== openName) return null;
 
+  // Renders the modal window with backdrop and close button via React Portal
   return createPortal(
     <Overlay>
       <StyledModal ref={ref}>
+        {/* Close (X) button */}
         <Button onClick={close}>
           <HiXMark />
         </Button>
+
+        {/* Modal content, gets passed an onCloseModal prop */}
         <div>{cloneElement(children, { onCloseModal: close })}</div>
       </StyledModal>
     </Overlay>,
     document.body
   );
 }
+
 
 Modal.Open = Open;
 Modal.Window = Window;

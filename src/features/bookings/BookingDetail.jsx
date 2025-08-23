@@ -14,6 +14,9 @@ import Spinner from "../../ui/Spinner.jsx";
 import {useNavigate} from "react-router-dom";
 import {HiArrowUpOnSquare} from "react-icons/hi2";
 import {useCheckout} from "../check-in-out/useCheckout.js";
+import Modal from "../../ui/Modal.jsx";
+import ConfirmDelete from "../../ui/ConfirmDelete.jsx";
+import {useDeleteBooking} from "./useDeleteBooking.js";
 
 const HeadingGroup = styled.div`
   display: flex;
@@ -26,11 +29,10 @@ function BookingDetail() {
   const {isLoading, booking, error} = useBooking();
   const { checkout, isCheckingOut } = useCheckout();
   const moveBack = useMoveBack();
-
+  const {isDeleting, deleteBooking} = useDeleteBooking();
   if (isLoading) return <Spinner />;
 
   const {status, id: bookingId} = booking;
-
   const statusToTagName = {
     unconfirmed: "blue",
     "checked-in": "green",
@@ -65,7 +67,24 @@ function BookingDetail() {
             Check out
           </Button>
         )}
+        <Modal>
+          <Modal.Open opens="delete">
+            <Button variation="danger">Delete booking</Button>
+          </Modal.Open>
 
+          <Modal.Window name="delete">
+            <ConfirmDelete
+              resourceName="booking"
+              disabled={isDeleting}
+              onConfirm={() => deleteBooking( bookingId, {
+                // onSettled means that this will always happen no matter if it's an
+                // 1. error
+                // 2. success
+                onSettled : () => navigate(-1)
+              } )}
+            />
+          </Modal.Window>
+        </Modal>
         <Button variation="secondary" onClick={moveBack}>
           Back
         </Button>
