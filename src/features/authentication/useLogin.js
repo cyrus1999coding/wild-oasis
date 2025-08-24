@@ -14,7 +14,7 @@ function useLogin() {
     }),
 
     onSuccess: (user) => {
-      queryClient.setQueriesData(["user", user])
+      queryClient.setQueryData(["user", user.user])
       navigate("/dashboard", {replace: true});
     },
 
@@ -26,7 +26,6 @@ function useLogin() {
   })
 
   return {login, isLoading}
-
 }
 
 export default useLogin;
