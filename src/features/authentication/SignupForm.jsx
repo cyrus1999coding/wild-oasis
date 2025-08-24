@@ -2,17 +2,23 @@ import Button from "../../ui/Button";
 import Form from "../../ui/Form";
 import FormRow from "../../ui/FormRow";
 import Input from "../../ui/Input";
-import { useForm } from "react-hook-form";
+import {useForm} from "react-hook-form";
+import {useSignup} from "./useSignup.js";
 
 // Email regex: /\S+@\S+\.\S+/
 
 function SignupForm() {
-  const { register, formState, getValues, handleSubmit } = useForm();
-  const { errors } = formState;
+  const {signup, isLoading} = useSignup()
+
+  const {register, formState, getValues, handleSubmit, reset} = useForm();
+  const {errors} = formState;
 
   // 📌 onSubmit receives all form data
-  function onSubmit(data) {
-    console.log(data);
+  function onSubmit({fullName, email, password}) {
+    signup({fullName, email, password}, {
+      // TODO : 👇 LINE BELOW HAVE SOME PROB, I DON'T KNOW IT GET FIXED OR NOT "SESSION NULL , USER OK !"
+      onSettled: () => reset(),
+    })
   }
 
   return (
@@ -22,6 +28,7 @@ function SignupForm() {
         <Input
           type="text"
           id="fullName"
+          disabled={isLoading}
           {...register("fullName", {
             required: "This field is required",
           })}
@@ -33,6 +40,7 @@ function SignupForm() {
         <Input
           type="email"
           id="email"
+          disabled={isLoading}
           {...register("email", {
             required: "This field is required",
             pattern: {
@@ -51,6 +59,7 @@ function SignupForm() {
         <Input
           type="password"
           id="password"
+          disabled={isLoading}
           {...register("password", {
             required: "This field is required",
             minLength: {
@@ -69,6 +78,7 @@ function SignupForm() {
         <Input
           type="password"
           id="passwordConfirm"
+          disabled={isLoading}
           {...register("passwordConfirm", {
             required: "This field is required",
             validate: (value) =>
@@ -79,10 +89,10 @@ function SignupForm() {
 
       {/* Actions */}
       <FormRow>
-        <Button variation="secondary" type="reset">
+        <Button variation="secondary" type="reset" disabled={isLoading}>
           Cancel
         </Button>
-        <Button type="submit">Create new user</Button>
+        <Button type="submit" disabled={isLoading}>Create new user</Button>
       </FormRow>
     </Form>
   );

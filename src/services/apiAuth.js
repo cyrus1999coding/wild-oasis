@@ -1,5 +1,26 @@
 import supabase from "./supabase.js";
 
+export async function signup({fullName, email, password}) {
+  const {data, error} = await supabase.auth.signUp({
+    email,
+    password,
+
+    // 📌 Optional part is just so we can add some optional data into the newly created
+    // user
+    options: {
+      data: {
+        //📌 In here we can pass in any kind of information that we want about this user
+        fullName,
+        avatar: "",
+      }
+    }
+  });
+
+  if (error) throw new Error(error.message)
+
+  return data
+}
+
 export async function login({email, password}) {
   const {data, error} = await supabase.auth.signInWithPassword({
     email,
@@ -24,6 +45,6 @@ export async function getCurrentUser() {
 }
 
 export async function logout() {
- const {error} = await supabase.auth.signOut();
+  const {error} = await supabase.auth.signOut();
   if (error) throw new Error(error.message);
 }
