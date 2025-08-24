@@ -25,8 +25,22 @@ function UpdateUserDataForm() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (!fullName) return ;
-    updateUser({fullName, avatar});
+    if (!fullName) return;
+    updateUser({fullName, avatar}, {
+      onSuccess: () => {
+        setAvatar(null);
+
+        // 📌 : Standard HTML
+        e.target.reset();
+      }
+    });
+  }
+
+  function handleCancle() {
+    // 📌 : Because the button that we're using this handler on has type="reset" HTML Attr
+    //   so we dont need to call the preventDefault in this Handler
+    setFullName(currentFullName);
+    setAvatar(null);
   }
 
   return (
@@ -52,7 +66,12 @@ function UpdateUserDataForm() {
         />
       </FormRow>
       <FormRow>
-        <Button type="reset" variation="secondary" disabled={isUpdating}>
+        <Button
+          type="reset"
+          variation="secondary"
+          disabled={isUpdating}
+          onClick={handleCancle}
+        >
           Cancel
         </Button>
         <Button disabled={isUpdating}>Update account</Button>

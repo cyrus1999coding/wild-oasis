@@ -8,9 +8,13 @@ export function useUpdateUser() {
   // Mutation for editing a cabin
   const {mutate: updateUser, isLoading: isUpdating} = useMutation({
     mutationFn: updateCurrentUser,
-    onSuccess: () => {
+    onSuccess: ({user}) => {
       toast.success("User account successfully updated.");
       queryClient.invalidateQueries({queryKey: ["user"]});
+
+      // 🧠 : We did the exact same thing earlier when we logged in where we then immediately placed the new user in our cache !
+      // 📌 : Update the data manually in the cache using :
+      queryClient.setQueryData("user", user);
 
       // reset(); 📌 do it same as useDeleteCabin
     },
