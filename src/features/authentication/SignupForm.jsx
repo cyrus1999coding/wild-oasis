@@ -89,7 +89,13 @@ function SignupForm() {
 
       {/* Actions */}
       <FormRow>
-        <Button variation="secondary" type="reset" disabled={isLoading}>
+
+        {/* 📌 : Even tho this is a button with type reset, This will actually only
+        ✅ clear all the input fields, But ❌ Not the error messages
+        but 💡 : the built-in reset function that is part of React Hook Form will actually
+        do that as well
+         */}
+        <Button variation="secondary" type="reset" disabled={isLoading} onClick={reset}>
           Cancel
         </Button>
         <Button type="submit" disabled={isLoading}>Create new user</Button>
