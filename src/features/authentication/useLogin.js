@@ -13,19 +13,11 @@ function useLogin() {
       password
     }),
 
-    // 📌 Here we can also log the new user to the console, Because remember that here in the
-    // "onSuccess" Handler we can actually get the data that was received from the function as
-    // an input
-
-    // This basically allows us to manually set some data into the React Query Cache
     onSuccess: (user) => {
       queryClient.setQueriesData(["user", user])
-      navigate("/dashboard");
+      navigate("/dashboard", {replace: true});
     },
 
-    // 📌 We'll receive the err Object which will be whatever the error will be is returned
-    // from mutationFn, So that's then going to be this "Error(error.message)" right in
-    // apiAuth.js with that error message
     onError: err => {
       console.error("Error", err)
       toast.error("Provided email or password are incorrect");
