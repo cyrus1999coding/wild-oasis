@@ -36,7 +36,7 @@ function UpdateUserDataForm() {
     });
   }
 
-  function handleCancle() {
+  function handleCancel() {
     // 📌 : Because the button that we're using this handler on has type="reset" HTML Attr
     //   so we dont need to call the preventDefault in this Handler
     setFullName(currentFullName);
@@ -70,7 +70,7 @@ function UpdateUserDataForm() {
           type="reset"
           variation="secondary"
           disabled={isUpdating}
-          onClick={handleCancle}
+          onClick={handleCancel}
         >
           Cancel
         </Button>
