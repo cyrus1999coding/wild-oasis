@@ -69,7 +69,9 @@ export async function updateCurrentUser({password, fullName, avatar}) {
 
   if (error) throw new Error(storageError.message);
   // 3. Use avatar to update the user again with the avatar
-  const {data: updatedUser, error: error2} = supabase.auth.updateUser({
+  // 👇 We forgot to await, And  therefore, then here this "updatedUser" that was returned was always
+  // just undefined; 💡 : Because would return this value before this function here had even run .
+  const {data: updatedUser, error: error2} = await supabase.auth.updateUser({
     data: {
       avatar: `${supabaseUrl}/storage/v1/object/public/avatars/${fileName}`
     }

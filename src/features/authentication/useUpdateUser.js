@@ -10,6 +10,13 @@ export function useUpdateUser() {
     onSuccess: () => {
       toast.success("User account successfully updated.");
 
+      // 🧠 : Remember how in here, We actually wanted to directly set the new updated user
+      // into the React Query cache ( " queryClient.setQueryData(["user"], user); "  )
+      // instead of invalidating like ( " queryClient.invalidateQueries({ queryKey: ["user"] }); " )
+      // because with that we would have the image immediately appear up in the header there is 1
+      // problem right here
+      // 1️⃣ : in the apiAuth.js
+
       // Invalidate to refetch the latest user data
       queryClient.invalidateQueries({ queryKey: ["user"] });
 
