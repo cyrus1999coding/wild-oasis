@@ -4,6 +4,7 @@ import {useRecentStays} from "./useRecentStays.js";
 import Spinner from "../../ui/Spinner.jsx";
 import Stats from "./Stats.jsx";
 import {useCabin} from "../cabins/useCabins.js";
+import SalesChart from "./SalesChart.jsx";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -37,7 +38,7 @@ function DashboardLayout() {
       />
       <div>Today's activity</div>
       <div>chart stay duration</div>
-      <div>chart sales</div>
+      <SalesChart/>
     </StyledDashboardLayout>
   );
 }
