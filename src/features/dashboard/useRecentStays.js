@@ -23,5 +23,5 @@ export function useRecentStays() {
   // We're interested only in these confirmed stays
   const confirmedStays = stays?.filter(stay => stay.status === "checked-in" || stay.status === "checked-out");
 
-  return {isLoading, stays, confirmedStays}
+  return {isLoading, stays, confirmedStays, numDays}
 }

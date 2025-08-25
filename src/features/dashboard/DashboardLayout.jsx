@@ -1,7 +1,9 @@
 import styled from "styled-components";
-import { useRecentBookings } from "./useRecentBookings.js";
-import { useRecentStays } from "./useRecentStays.js";
+import {useRecentBookings} from "./useRecentBookings.js";
+import {useRecentStays} from "./useRecentStays.js";
 import Spinner from "../../ui/Spinner.jsx";
+import Stats from "./Stats.jsx";
+import {useCabin} from "../cabins/useCabins.js";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -17,16 +19,22 @@ const StyledDashboardLayout = styled.div`
 // 💡 Both are needed separately for stats & charts.
 
 function DashboardLayout() {
-  const { bookings, isLoading: isLoading1 } = useRecentBookings();
-  const { stays, confirmedStays, isLoading: isLoading2 } = useRecentStays();
+  const {bookings, isLoading: isLoading1} = useRecentBookings();
+  const {stays, confirmedStays, isLoading: isLoading2, numDays} = useRecentStays();
 
-  if (isLoading1 || isLoading2) return <Spinner />;
+  // 📌 for the num cabins we need to use the useCabins Hook
+  // ✅ That's no problem at all, That's why we have that re-usable hook
+  const {cabins, isLoading: isLoading3} = useCabin()
+
+  if (isLoading1 || isLoading2 || isLoading3) return <Spinner/>;
 
   console.log(bookings, stays, confirmedStays);
 
   return (
     <StyledDashboardLayout>
-      <div>Statistics</div>
+      <Stats
+        bookings={bookings} confirmedStays={confirmedStays} numDays={numDays} cabinCount={cabins.length}
+      />
       <div>Today's activity</div>
       <div>chart stay duration</div>
       <div>chart sales</div>
