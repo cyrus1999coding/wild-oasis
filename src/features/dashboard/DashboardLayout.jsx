@@ -38,7 +38,7 @@ function DashboardLayout() {
       />
       <div>Today's activity</div>
       <div>chart stay duration</div>
-      <SalesChart/>
+      <SalesChart bookings={bookings} numDays={numDays}/>
     </StyledDashboardLayout>
   );
 }

@@ -3,6 +3,7 @@ import DashboardBox from "./DashboardBox";
 import Heading from "../../ui/Heading.jsx";
 import {Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis} from "recharts";
 import {useDarkMode} from "../../context/DarkModeContext.jsx";
+import {eachDayOfInterval, format, isSameDay, subDays} from "date-fns";
 
 const StyledSalesChart = styled(DashboardBox)`
   grid-column: 1 / -1;
@@ -48,8 +49,32 @@ const fakeData = [
 ];
 
 
-function SalesChart() {
+function SalesChart({bookings, numDays}) {
   const {isDarkMode} = useDarkMode()
+
+  // 📌 leveraging one of the helper functions that are part of date FNS called
+  // "eachDayOfInterval"
+  const allDates = eachDayOfInterval({
+    start: subDays(new Date(), numDays - 1),
+    end: new Date(),
+  })
+
+  // ✅ Work for 7, 30, 90 days Filter
+  // console.log(allDates)
+
+  const data = allDates.map(date => {
+    return {
+      label: format(date, "MMM dd"),
+
+      // 👇 Filter the booking based on the current date  in this loop
+      totalSales: bookings.filter(booking => isSameDay(date, new Date(booking.created_at))).reduce((acc, cur) => acc + cur.totalPrice, 0),
+
+      extraSales: bookings.filter(booking => isSameDay(date, new Date(booking.created_at))).reduce((acc, cur) => acc + cur.extrasPrice, 0),
+    }
+  })
+
+  // ✅
+  // console.log(data)
 
   const colors = isDarkMode
     ? {
@@ -74,7 +99,7 @@ function SalesChart() {
           <XAxis dataKey="label" tick={{fill: colors.text}} tickLine={{stroke: colors.text}}/>
           <YAxis unit="$" tick={{fill: colors.text}} tickLine={{stroke: colors.text}}/>
           <CartesianGrid strokeDasharray="4"/>
-          <Tooltip  contentStyle={{backgroundColor: colors.background}}/>
+          <Tooltip contentStyle={{backgroundColor: colors.background}}/>
           <Area
             dataKey="totalSales"
             type="monotone"
