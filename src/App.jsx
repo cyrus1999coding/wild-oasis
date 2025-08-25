@@ -16,6 +16,7 @@ import {Toaster} from "react-hot-toast";
 import Booking from "./pages/Booking.jsx";
 import Checkin from "./pages/Checkin.jsx";
 import ProtectedRoute from "./ui/ProtectedRoute.jsx";
+import {DarkModeProvider} from "./context/DarkModeContext.jsx";
 
 // 📌 Now let's implement authorization so that only
 // logged in users can actually access our application
@@ -38,14 +39,15 @@ const queryClient = new QueryClient({
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <ReactQueryDevtools initialIsOpen={false}/>
-      <GlobalStyles/>
+    <DarkModeProvider>
+      <QueryClientProvider client={queryClient}>
+        <ReactQueryDevtools initialIsOpen={false}/>
+        <GlobalStyles/>
 
-      <BrowserRouter>
-        <Routes>
+        <BrowserRouter>
+          <Routes>
 
-          {/*
+            {/*
           🧠: Remember that all this components, So all of this pages are rendered inside this are rendered inside this <AppLayout /> component so
           💡 What we're gonna do now is to wrap this AppLayout itself into that Protected Route Element
           💡 That will mean that all of these different
@@ -58,49 +60,50 @@ function App() {
           so in that Component we will then only return the children if the user is actually authenticated
            */}
 
-          {/* Layout route: pages inside AppLayout */}
-          <Route element={
-            <ProtectedRoute>
-              <AppLayout/>
-            </ProtectedRoute>
-          }>
+            {/* Layout route: pages inside AppLayout */}
+            <Route element={
+              <ProtectedRoute>
+                <AppLayout/>
+              </ProtectedRoute>
+            }>
 
 
-            <Route index element={<Navigate replace to="dashboard"/>}/>
-            <Route path="dashboard" element={<Dashboard/>}/>
-            <Route path="bookings" element={<Bookings/>}/>
-            <Route path="bookings/:bookingId" element={<Booking/>}/>
-            <Route path="checkin/:bookingId" element={<Checkin/>}/>
-            <Route path="cabins" element={<Cabins/>}/>
-            <Route path="users" element={<Users/>}/>
-            <Route path="settings" element={<Settings/>}/>
-            <Route path="account" element={<Account/>}/>
-          </Route>
+              <Route index element={<Navigate replace to="dashboard"/>}/>
+              <Route path="dashboard" element={<Dashboard/>}/>
+              <Route path="bookings" element={<Bookings/>}/>
+              <Route path="bookings/:bookingId" element={<Booking/>}/>
+              <Route path="checkin/:bookingId" element={<Checkin/>}/>
+              <Route path="cabins" element={<Cabins/>}/>
+              <Route path="users" element={<Users/>}/>
+              <Route path="settings" element={<Settings/>}/>
+              <Route path="account" element={<Account/>}/>
+            </Route>
 
-          {/* Standalone pages */}
-          <Route path="login" element={<Login/>}/>
-          <Route path="*" element={<PageNotFound/>}/>
-        </Routes>
-      </BrowserRouter>
+            {/* Standalone pages */}
+            <Route path="login" element={<Login/>}/>
+            <Route path="*" element={<PageNotFound/>}/>
+          </Routes>
+        </BrowserRouter>
 
-      {/* Toast notifications */}
-      <Toaster
-        position="top-center"
-        gutter={12}
-        containerStyle={{margin: "8px"}}
-        toastOptions={{
-          success: {duration: 3000},
-          error: {duration: 5000},
-          style: {
-            fontStyle: "16px",
-            maxWidth: "500px",
-            padding: "16px 24px",
-            backgroundColor: "var(--color-gray-0)",
-            color: "var(--color-gray-700)",
-          },
-        }}
-      />
-    </QueryClientProvider>
+        {/* Toast notifications */}
+        <Toaster
+          position="top-center"
+          gutter={12}
+          containerStyle={{margin: "8px"}}
+          toastOptions={{
+            success: {duration: 3000},
+            error: {duration: 5000},
+            style: {
+              fontStyle: "16px",
+              maxWidth: "500px",
+              padding: "16px 24px",
+              backgroundColor: "var(--color-gray-0)",
+              color: "var(--color-gray-700)",
+            },
+          }}
+        />
+      </QueryClientProvider>
+    </DarkModeProvider>
   );
 }
 
