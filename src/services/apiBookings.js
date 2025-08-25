@@ -49,6 +49,7 @@ export async function getBooking(id) {
 }
 
 // Get bookings created after a specific date (e.g., last 30 days)
+// 📌 : date needs to be an ISO String ( What's supabase expects here )
 export async function getBookingsAfterDate(date) {
   const {data, error} = await supabase
   .from("bookings")
