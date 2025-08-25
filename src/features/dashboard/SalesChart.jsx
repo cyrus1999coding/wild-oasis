@@ -66,12 +66,17 @@ function SalesChart({bookings, numDays}) {
     return {
       label: format(date, "MMM dd"),
 
-      // 👇 Filter the booking based on the current date  in this loop
-      totalSales: bookings.filter(booking => isSameDay(date, new Date(booking.created_at))).reduce((acc, cur) => acc + cur.totalPrice, 0),
+      // Total booking sales per day
+      totalSales: bookings
+      .filter(booking => isSameDay(date, new Date(booking.created_at)))
+      .reduce((acc, cur) => acc + cur.totalPrice, 0),
 
-      extraSales: bookings.filter(booking => isSameDay(date, new Date(booking.created_at))).reduce((acc, cur) => acc + cur.extrasPrice, 0),
-    }
-  })
+      // Extras sales per day
+      extrasSales: bookings
+      .filter(booking => isSameDay(date, new Date(booking.created_at)))
+      .reduce((acc, cur) => acc + cur.extrasPrice, 0),
+    };
+  });
 
   // ✅
   // console.log(data)
@@ -95,7 +100,7 @@ function SalesChart({bookings, numDays}) {
       <Heading as="h2">Sales</Heading>
 
       <ResponsiveContainer height={300} width="100%">
-        <AreaChart data={fakeData} type="line">
+        <AreaChart data={data} type="line">
           <XAxis dataKey="label" tick={{fill: colors.text}} tickLine={{stroke: colors.text}}/>
           <YAxis unit="$" tick={{fill: colors.text}} tickLine={{stroke: colors.text}}/>
           <CartesianGrid strokeDasharray="4"/>
