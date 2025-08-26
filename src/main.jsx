@@ -1,24 +1,21 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import {ErrorBoundary} from "react-error-boundary";
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+import { ErrorBoundary } from "react-error-boundary";
 import ErrorFallback from "./ui/ErrorFallback.jsx";
 
-// 📌 Just know that these error boundaries really only catch errors while React is rendering
-// so bugs that occur in some event handlers or in an effect or in some A-synchronous code
-// will not be caught by "error-boundary" but fot those we many times have some other mechanism
-// like for example, those errors that are usually returned from use Query
+// 📌 Error boundaries catch errors during rendering, in lifecycle methods, and in constructors
+// They do NOT catch errors in event handlers, async code, or effects.
+// For those, you need other mechanisms (like error handling in useQuery or try/catch)
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {/* 📌 ErrorFallback : could have any name that we wanted */}
-    {/* 📌 ErrorBoundary : Must be this one, we can't change it */}
-
+    {/* Wrap App in an error boundary to catch rendering errors and show a fallback UI */}
     <ErrorBoundary
-      FallbackComponent={<ErrorFallback/>}
-      onReset={() => window.location.replace("/")}
+      FallbackComponent={ErrorFallback} // Component to render when an error occurs
+      onReset={() => window.location.replace("/")} // Reset logic
     >
-      <App/>
+      <App />
     </ErrorBoundary>
-  </React.StrictMode>,
-)
+  </React.StrictMode>
+);
