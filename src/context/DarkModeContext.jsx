@@ -1,5 +1,8 @@
 import {createContext, useContext, useEffect} from "react";
 import {useLocalStorageState} from "../hooks/useLocalStorageState.js";
+// 📌 we can use media query instead :
+// window.matchMedia( '(prefers-color-scheme: dark)' ).matches
+// > true OR false basing user Operating system
 
 // in here we will follow exactly the same recipe that we have learned about :
 // 1. Creating a new Context
@@ -10,7 +13,7 @@ function DarkModeProvider({children}) {
   // 👇 we could use useState but here; But instead let's actually use that customHook
   // that we created earlier; which is : 🧠 useLocalStorage State
   // const [darkMode, setDarkMode] = useState(false);
-  const [isDarkMode, setDarkMode] = useLocalStorageState(false, "isDarkMode");
+  const [isDarkMode, setDarkMode] = useLocalStorageState(window.matchMedia('(prefers-color-scheme: dark)').matches, "isDarkMode");
 
   useEffect(() => {
     // document.documentElement is exactly the root in the css variables, <html></html>
@@ -21,17 +24,16 @@ function DarkModeProvider({children}) {
       document.documentElement.classList.remove("dark-mode");
       document.documentElement.classList.add("light-mode");
     }
-  },[isDarkMode]);
+  }, [isDarkMode]);
 
   function toggleDarkMode() {
     setDarkMode(isDark => !isDark);
   }
 
 
-
   return (
     <DarkModeContext.Provider
-      value={{ isDarkMode, toggleDarkMode }}
+      value={{isDarkMode, toggleDarkMode}}
     >
       {children}
     </DarkModeContext.Provider>
