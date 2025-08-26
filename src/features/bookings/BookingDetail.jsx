@@ -17,6 +17,7 @@ import {useCheckout} from "../check-in-out/useCheckout.js";
 import Modal from "../../ui/Modal.jsx";
 import ConfirmDelete from "../../ui/ConfirmDelete.jsx";
 import {useDeleteBooking} from "./useDeleteBooking.js";
+import Empty from "../../ui/Empty.jsx";
 
 const HeadingGroup = styled.div`
   display: flex;
@@ -31,6 +32,9 @@ function BookingDetail() {
   const moveBack = useMoveBack();
   const {isDeleting, deleteBooking} = useDeleteBooking();
   if (isLoading) return <Spinner />;
+
+  // 📌 not showing React error boundries but show the better thing for the user to see what happening
+  if (!booking) return <Empty resourceName="booking" />
 
   const {status, id: bookingId} = booking;
   const statusToTagName = {
