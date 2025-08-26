@@ -10,7 +10,7 @@ export function useCheckout() {
   // ✅ Mutation for checking out a booking
   const { mutate: checkout, isLoading: isCheckingOut } = useMutation({
     // Mutation function → calls API to update booking
-    mutationFn: ({ bookingId }) =>
+    mutationFn: ( bookingId) =>
       updateBooking(bookingId, {
         status: "checked-out",
       }),
