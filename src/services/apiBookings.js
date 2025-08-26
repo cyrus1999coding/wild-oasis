@@ -80,6 +80,12 @@ export async function getStaysAfterDate(date) {
 }
 
 // Get today's activity: check-ins or check-outs
+
+// Equivalent to this. But by querying this, we only download the data we actually need,
+// otherwise we would need all the bookings ever created .
+// (stays.status === "unconfirmed" && isToday( new Date(stay.startDate))) ||
+// (stays.staus  === "checked-in" && isToday( new Date(stay.endDate) ))
+
 export async function getStaysTodayActivity() {
   const {data, error} = await supabase
   .from("bookings")

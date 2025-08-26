@@ -11,16 +11,14 @@ export function useRecentStays() {
 
   const queryDate = subDays(new Date(), numDays).toISOString();
 
+  // 📌 Since we don't need the stays themselves, We could probably have built a better query
+  // where we also only select actually these stays that fit this condition here in the "confirmedStays"
+
   const {isLoading, data: stays} = useQuery({
     queryFn: () => getStaysAfterDate(queryDate),
     queryKey: ["stays", `last-${numDays}`],
   });
 
-  // 📌 : Here we will also need some additional computing, which is to calculate only the
-  // confirmed stays ( SO the ones that are NOT unconfirmed ) .
-  // 📌 : We need to know about this because the guest might actually never show up at our hotel
-  // So then that booking stays unconfirmed forever, and in some situations, in our Dashboard
-  // We're interested only in these confirmed stays
   const confirmedStays = stays?.filter(stay => stay.status === "checked-in" || stay.status === "checked-out");
 
   return {isLoading, stays, confirmedStays, numDays}

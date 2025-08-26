@@ -6,6 +6,7 @@ import Stats from "./Stats.jsx";
 import {useCabin} from "../cabins/useCabins.js";
 import SalesChart from "./SalesChart.jsx";
 import DurationChart from "./DurationChart.jsx";
+import TodayActivity from "../check-in-out/TodayActivity.jsx";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -22,7 +23,7 @@ const StyledDashboardLayout = styled.div`
 
 function DashboardLayout() {
   const {bookings, isLoading: isLoading1} = useRecentBookings();
-  const {stays, confirmedStays, isLoading: isLoading2, numDays} = useRecentStays();
+  const {confirmedStays, isLoading: isLoading2, numDays} = useRecentStays();
 
   // 📌 for the num cabins we need to use the useCabins Hook
   // ✅ That's no problem at all, That's why we have that re-usable hook
@@ -30,14 +31,12 @@ function DashboardLayout() {
 
   if (isLoading1 || isLoading2 || isLoading3) return <Spinner/>;
 
-  console.log(bookings, stays, confirmedStays);
-
   return (
     <StyledDashboardLayout>
       <Stats
         bookings={bookings} confirmedStays={confirmedStays} numDays={numDays} cabinCount={cabins.length}
       />
-      <div>Today's activity</div>
+      <TodayActivity/>
       <DurationChart confirmedStays={confirmedStays}/>
       <SalesChart bookings={bookings} numDays={numDays}/>
     </StyledDashboardLayout>
