@@ -37,6 +37,10 @@ const queryClient = new QueryClient({
   },
 });
 
+// 📌 We basically wrap our entire application into that error boundary
+// 📍 This component is not really part of our application tree itself
+// 💡 : so we actually place it right it the main.jsx
+
 function App() {
   return (
     <DarkModeProvider>
