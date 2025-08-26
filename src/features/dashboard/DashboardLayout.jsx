@@ -5,6 +5,7 @@ import Spinner from "../../ui/Spinner.jsx";
 import Stats from "./Stats.jsx";
 import {useCabin} from "../cabins/useCabins.js";
 import SalesChart from "./SalesChart.jsx";
+import DurationChart from "./DurationChart.jsx";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -37,7 +38,7 @@ function DashboardLayout() {
         bookings={bookings} confirmedStays={confirmedStays} numDays={numDays} cabinCount={cabins.length}
       />
       <div>Today's activity</div>
-      <div>chart stay duration</div>
+      <DurationChart confirmedStays={confirmedStays}/>
       <SalesChart bookings={bookings} numDays={numDays}/>
     </StyledDashboardLayout>
   );
